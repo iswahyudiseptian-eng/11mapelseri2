@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paket Lengkap 11 Mapel Kelas 1 SD - Seri 2 (Audio)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- PeerJS untuk Koneksi P2P Real-Time Lintas Perangkat (GitHub Pages Ready) -->
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    
+    <!-- QRCodeJS untuk Membuat QR Code Otomatis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-kids {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .btn-3d {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            75% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes pulseWave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-speaking {
+            animation: pulseWave 0.9s ease-in-out infinite;
+        }
+        .bg-dots {
+            background-image: radial-gradient(#bae6fd 1.8px, transparent 1.8px);
+            background-size: 24px 24px;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-dots min-h-screen text-slate-800 flex flex-col">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b-2 border-sky-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.requestGoHome()">
+                <div class="w-10 h-10 bg-gradient-to-tr from-sky-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-md">
+                    🎧
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-kids font-bold text-lg sm:text-xl text-sky-900 leading-tight">Latihan 11 Mapel Kelas 1</h1>
+                        <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">SERI 2 • AUDIO</span>
+                        <span id="header-subject-badge" class="hidden bg-sky-100 text-sky-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">MAPEL</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-semibold">330 Soal Baru (11 Mapel × 30 Soal) • Tanpa Gambar • Pembaca Suara</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Sesi, Indikator Koneksi & Switch Cepat -->
+            <div id="header-controls" class="hidden flex flex-wrap items-center gap-2 sm:gap-3">
+                <div id="conn-badge" class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold text-amber-800">
+                    <span id="conn-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span id="conn-text">Menghubungkan...</span>
+                </div>
+
+                <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                    <span class="text-xs font-bold text-sky-700 uppercase hidden sm:inline">Sesi:</span>
+                    <span id="header-room-code" class="font-kids font-bold text-sm sm:text-base text-sky-900 tracking-wider">------</span>
+                    <button onclick="app.copyRoomCode()" title="Salin Kode Sesi" class="text-sky-700 hover:text-sky-900 p-1 rounded-lg hover:bg-sky-100 transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <button id="btn-switch-role" onclick="app.handleRoleSwitchClick()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-sky-600"></i>
+                    <span id="switch-role-text">Mode Orang Tua</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+        <!-- VIEW 1: BERANDA (PILIH 1 DARI 11 MATA PELAJARAN SERI 2 + SESI & QR CODE) -->
+        <div id="view-home" class="max-w-4xl mx-auto w-full">
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-200 p-5 sm:p-8">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2 uppercase tracking-wider">
+                        <span>🎧 Paket Lengkap Seri 2 • Tanpa Gambar Bantuan</span>
+                    </div>
+                    <h2 class="font-kids text-2xl sm:text-3xl font-bold text-slate-800 mb-1">Pilih Mata Pelajaran Seri 2</h2>
+                    <p class="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto">
+                        Berisi <b>330 soal baru</b> (11 Mapel × 30 Soal). Pada <b>Mode Anak</b>, soal dan pilihan jawaban A, B, C <b>dibacakan otomatis dengan suara</b> agar anak fokus mendengarkan dan membaca teks tanpa gambar bantuan.
+                    </p>
+                </div>
+
+                <!-- Langkah 1: Grid 11 Mata Pelajaran -->
+                <div class="mb-6">
+                    <label class="block text-sm font-extrabold text-slate-700 mb-2.5">1. Pilih Mata Pelajaran Seri 2 (30 Soal Baru / Mapel):</label>
+                    <div id="subject-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                        <!-- Kartu 11 mapel dirender via JS -->
+                    </div>
+                </div>
+
+                <!-- Langkah 2: Kode Sesi, Link & QR Code -->
+                <div class="bg-sky-50/80 rounded-2xl p-4 sm:p-5 mb-6 border-2 border-sky-200 space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700">Kode Sesi Seri 2 (Room ID) • Siswa: <span class="text-sky-700">Alvin</span></label>
+                            <button onclick="app.generateNewCodeInput()" class="text-xs font-bold text-sky-700 hover:underline flex items-center gap-1">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Acak Kode
+                            </button>
+                        </div>
+                        <input type="text" id="input-room-code" placeholder="SERI2A" maxlength="8" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
+                            class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none font-kids font-bold text-lg tracking-widest uppercase text-center text-sky-900 bg-white">
+                    </div>
+
+                    <!-- Tombol Bagikan Link & QR Code -->
+                    <div class="pt-3 border-t border-sky-200 flex flex-col sm:flex-row gap-2">
+                        <button onclick="app.copyDirectLink('anak')" class="flex-1 bg-white hover:bg-sky-100 text-sky-900 border border-sky-300 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>Salin Link Tab Anak</span>
+                        </button>
+                        <button onclick="app.openQrModal('anak')" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-xs">
+                            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                            <span>QR Code Tab Anak</span>
+                        </button>
+                        <button onclick="app.copyDirectLink('ortu')" class="flex-1 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                            <span>Link HP Orang Tua</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Mode -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="app.startSession('anak')" class="btn-3d bg-gradient-to-b from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white rounded-2xl p-5 flex flex-col items-center text-center border-2 border-sky-300">
+                        <span class="text-4xl mb-2">🎧👧🏽👦🏻</span>
+                        <span class="font-kids text-lg sm:text-xl font-bold leading-snug">Mulai sebagai Anak (Audio)</span>
+                        <span id="home-btn-child-sub" class="text-xs text-sky-100 mt-1">Kerjakan 30 soal Matematika Seri 2</span>
+                    </button>
+
+                    <button onclick="app.startSession('ortu')" class="btn-3d bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl p-5 flex flex-col items-center text-center border-2 border-emerald-300">
+                        <span class="text-4xl mb-2">👩🏻‍💼👨🏽‍💼</span>
+                        <span class="font-kids text-lg sm:text-xl font-bold leading-snug">Masuk sebagai Orang Tua</span>
+                        <span class="text-xs text-emerald-100 mt-1">Pantau real-time, kunci jawaban & rekap nilai</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: MODE ANAK (TANPA GAMBAR BANTUAN + PEMBACA AUDIO OTOMATIS) -->
+        <div id="view-child" class="hidden w-full space-y-5">
+            <!-- Bar Info, Progres & Tombol Minta Bantuan -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="child-subject-icon" class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center text-2xl shrink-0">
+                        🔢
+                    </div>
+                    <div>
+                        <p id="child-subject-title" class="text-xs font-extrabold text-sky-600 uppercase">1. Matematika • Seri 2</p>
+                        <h3 id="child-display-name" class="font-kids text-lg font-bold text-slate-800">Alvin</h3>
+                    </div>
+                </div>
+
+                <!-- Progres Terjawab -->
+                <div class="flex-grow max-w-md w-full">
+                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                        <span id="child-answered-progress">Terjawab: 0 dari 30 soal</span>
+                        <span id="child-score-badge" class="text-amber-600 font-extrabold">⭐ Nilai: 0</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                        <div id="child-progress-bar" class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Tombol Minta Bantuan Orang Tua -->
+                <button id="btn-ask-help" onclick="app.sendHelpRequest()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-slate-950 font-kids font-bold text-sm px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2 shrink-0 border-2 border-amber-300">
+                    <span class="text-lg">🙋‍♂️</span>
+                    <span>Minta Bantuan Orang Tua</span>
+                </button>
+            </div>
+
+            <!-- Kartu Soal Utama Terpusat (Tanpa Kotak Gambar Bantuan + Kontrol Audio) -->
+            <div class="max-w-3xl mx-auto w-full">
+                <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-200 p-5 sm:p-8">
+                    <!-- Bar Atas: Topik, Kontrol Audio Pembaca Soal & Nomor Soal -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b-2 border-slate-100">
+                        <span id="q-category" class="bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">
+                            Topik Soal
+                        </span>
+
+                        <!-- Kontrol Audio Pembaca Soal -->
+                        <div class="flex items-center gap-2">
+                            <button id="btn-read-aloud" onclick="app.readCurrentQuestionAloud(true)"
+                                class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-kids font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+                                <span id="audio-speaker-icon" class="text-base">🔊</span>
+                                <span id="audio-speaker-label">Dengarkan Soal</span>
+                            </button>
+
+                            <button id="btn-toggle-auto-audio" onclick="app.toggleAutoAudio()" title="Aktif/Nonaktifkan Suara Otomatis"
+                                class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 transition">
+                                <span id="auto-audio-status">Auto: ON</span>
+                            </button>
+                        </div>
+
+                        <span id="q-number-badge" class="font-kids font-bold text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-xl text-base">
+                            Soal 1 / 30
+                        </span>
+                    </div>
+
+                    <!-- Teks Pertanyaan Utama (Besar & Jelas Tanpa Gambar Bantuan) -->
+                    <div class="bg-slate-50/80 border-2 border-slate-200/80 rounded-2xl p-5 sm:p-6 mb-6">
+                        <h2 id="q-text" class="font-kids text-xl sm:text-2xl md:text-[26px] font-bold text-slate-800 text-center leading-relaxed">
+                            Pertanyaan soal...
+                        </h2>
+                    </div>
+
+                    <!-- Pilihan Jawaban A, B, C -->
+                    <div id="q-options" class="space-y-3.5"></div>
+
+                    <!-- Kotak Umpan Balik Langsung Setelah Menjawab -->
+                    <div id="child-feedback-box" class="hidden mt-5 p-4 rounded-2xl text-center animate-pop">
+                        <div class="flex items-center justify-center gap-2 mb-1">
+                            <span id="feedback-icon" class="text-2xl">🌟</span>
+                            <h4 id="feedback-title" class="font-kids text-lg font-bold">Hebat Sekali!</h4>
+                        </div>
+                        <p id="feedback-desc" class="text-xs sm:text-sm font-semibold">Penjelasan singkat.</p>
+                        <p id="feedback-auto-next" class="hidden text-xs font-extrabold mt-2 uppercase tracking-wide opacity-80">⏭️ Pindah ke soal berikutnya...</p>
+                    </div>
+
+                    <!-- Tombol Lihat Hasil Akhir (Muncul hanya setelah 30 soal selesai) -->
+                    <div id="child-finish-container" class="hidden flex items-center justify-center mt-6 pt-5 border-t-2 border-slate-100">
+                        <button id="btn-finish-quiz" onclick="app.openCelebrationModal()" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-kids font-bold text-sm sm:text-base px-6 py-3 rounded-2xl flex items-center gap-1.5">
+                            <span>🏆 Lihat Hasil Akhir Seri 2</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: MODE ORANG TUA (REAL-TIME DASHBOARD) -->
+        <div id="view-parent" class="hidden w-full space-y-6">
+            <!-- Banner Notifikasi Minta Bantuan dari Anak -->
+            <div id="parent-help-banner" class="hidden bg-amber-400 border-2 border-amber-500 text-slate-900 rounded-3xl p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3 animate-pop">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <span class="text-4xl animate-bounce">🙋‍♂️</span>
+                    <div>
+                        <h3 class="font-kids text-lg font-bold">Anak Meminta Bantuan!</h3>
+                        <p id="parent-help-detail" class="text-sm font-bold text-slate-800">
+                            Anak membutuhkan bantuan pada Soal #1
+                        </p>
+                    </div>
+                </div>
+                <button onclick="app.dismissHelpBanner()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shrink-0">
+                    Tandai Sudah Dibantu ✓
+                </button>
+            </div>
+
+            <!-- Header Status Anak Real-Time + Ganti Mapel Cepat -->
+            <div class="bg-white rounded-3xl shadow-md border-2 border-sky-100 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="relative shrink-0">
+                        <div id="parent-subject-icon" class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center text-3xl">
+                            🎧
+                        </div>
+                        <span id="parent-live-ping" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full animate-ping"></span>
+                        <span id="parent-live-dot" class="absolute -top-1 -right-1 w-4 h-4 bg-amber-400 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 id="parent-child-name" class="font-kids text-xl font-bold text-slate-800">Alvin</h2>
+                            <span id="parent-status-pill" class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                                ● MENUNGGU TAB ANAK
+                            </span>
+                        </div>
+                        <p id="parent-live-activity" class="text-sm font-bold text-sky-700 mt-0.5">
+                            Menunggu perangkat anak terhubung...
+                        </p>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Seri 2 • Mapel: <b id="parent-subject-name" class="text-slate-700">Matematika</b> • Sesi: <b id="parent-code-text" class="text-slate-700">------</b> • Update: <span id="parent-last-update">-</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="app.openQrModal('anak')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition shadow-xs">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        <span>QR Code Anak</span>
+                    </button>
+                    <button onclick="app.copyDirectLink('anak')" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>Salin Link Anak</span>
+                    </button>
+                    <button onclick="app.confirmResetSession()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Reset Jawaban Mapel Ini</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Ganti Mata Pelajaran dari Dashboard Orang Tua -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs font-extrabold text-slate-600 uppercase flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4 text-sky-600"></i>
+                    <span>Pilih / Ganti Mata Pelajaran Seri 2 (Otomatis Sinkron ke Layar Anak):</span>
+                </span>
+                <select id="parent-subject-dropdown" onchange="app.changeSubjectFromParent(this.value)"
+                    class="px-3.5 py-2 rounded-xl border-2 border-sky-200 bg-sky-50/60 font-bold text-sm text-sky-900 focus:outline-none focus:border-sky-500">
+                </select>
+            </div>
+
+            <!-- 4 Kartu Statistik Utama -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Nilai Sementara</p>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <p id="stat-score" class="font-kids text-3xl font-bold text-amber-500">0</p>
+                        <span class="text-xs font-bold text-slate-400">/ 100</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Progres Terjawab</p>
+                    <p id="stat-progress" class="font-kids text-3xl font-bold text-sky-600 mt-1">0 / 30</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Benar / Salah</p>
+                    <p class="font-kids text-2xl sm:text-3xl font-bold mt-1">
+                        <span id="stat-correct" class="text-emerald-500">0</span>
+                        <span class="text-slate-300 text-xl">/</span>
+                        <span id="stat-wrong" class="text-rose-500">0</span>
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Posisi Soal Aktif</p>
+                    <p id="stat-active-q" class="font-kids text-3xl font-bold text-indigo-600 mt-1">No. 1</p>
+                </div>
+            </div>
+
+            <!-- Panel Kirim Stiker Penyemangat ke Layar Anak -->
+            <div class="bg-gradient-to-r from-sky-600 to-indigo-600 rounded-3xl p-5 sm:p-6 text-white shadow-lg">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="font-kids text-lg sm:text-xl font-bold flex items-center gap-2">
+                            <span>💌 Kirim Stiker Penyemangat ke Layar Anak</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-sky-100">
+                            Stiker langsung muncul sebagai pop-up ceria bersuara di perangkat anak!
+                        </p>
+                    </div>
+                    <span id="sticker-sent-badge" class="hidden bg-white text-indigo-700 px-3 py-1 rounded-full text-xs font-extrabold self-start sm:self-center">
+                        ✅ Stiker Terkirim ke Anak!
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button onclick="app.sendEncouragement('Semangat Belajar Seri 2! 🌟', '🌟')" class="bg-white/15 hover:bg-white/25 active:scale-95 transition rounded-2xl p-3 text-left flex items-center gap-2.5 border border-white/25">
+                        <span class="text-2xl">🌟</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight">Semangat Belajar!</span>
+                    </button>
+                    <button onclick="app.sendEncouragement('Anak Pintar & Hebat! 👏', '👏')" class="bg-white/15 hover:bg-white/25 active:scale-95 transition rounded-2xl p-3 text-left flex items-center gap-2.5 border border-white/25">
+                        <span class="text-2xl">👏</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight">Anak Pintar & Hebat!</span>
+                    </button>
+                    <button onclick="app.sendEncouragement('Juara Kelas 1! 🏆', '🏆')" class="bg-white/15 hover:bg-white/25 active:scale-95 transition rounded-2xl p-3 text-left flex items-center gap-2.5 border border-white/25">
+                        <span class="text-2xl">🏆</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight">Juara Kelas 1!</span>
+                    </button>
+                    <button onclick="app.sendEncouragement('Dengarkan & Simak Soal Ya! 🎧', '🎧')" class="bg-white/15 hover:bg-white/25 active:scale-95 transition rounded-2xl p-3 text-left flex items-center gap-2.5 border border-white/25">
+                        <span class="text-2xl">🎧</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight">Simak Soal Ya!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daftar Rincian 30 Soal Real-Time + Kunci Jawaban -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-100 p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="font-kids text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 text-sky-600"></i>
+                        <span id="parent-list-heading">Rincian 30 Soal Seri 2 (Live)</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                        <button onclick="app.setParentFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white">Semua (30)</button>
+                        <button onclick="app.setParentFilter('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">Salah / Bimbingan</button>
+                        <button onclick="app.setParentFilter('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">Benar</button>
+                        <button onclick="app.setParentFilter('unanswered')" id="filter-unanswered" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">Belum Dijawab</button>
+                    </div>
+                </div>
+
+                <div id="parent-answers-list" class="space-y-2.5 max-h-[620px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Rekap Nilai Akhir Masing-Masing 11 Mata Pelajaran Seri 2 -->
+            <div class="bg-white rounded-3xl shadow-md border-2 border-sky-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-kids text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <span>📊 Rekap Nilai Akhir Masing-Masing Mata Pelajaran (Seri 2)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 font-semibold">
+                            Ringkasan nilai, progres terjawab, dan status selesai untuk ke-11 mata pelajaran Seri 2 pada Sesi <b id="recap-room-code" class="text-sky-700">SERI2A</b>.
+                        </p>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-2xl text-right self-start sm:self-center">
+                        <p class="text-[11px] font-bold text-sky-600 uppercase">Rata-Rata Mapel Dikerjakan</p>
+                        <p id="recap-average-score" class="font-kids text-xl font-bold text-sky-900">0 / 100</p>
+                    </div>
+                </div>
+
+                <div id="parent-all-subjects-recap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Kartu nilai masing-masing 11 mata pelajaran dirender di sini -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL PIN PENGAMAN ORANG TUA -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl border-4 border-sky-200 shadow-2xl max-w-sm w-full p-6 text-center animate-pop">
+            <div class="w-14 h-14 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3">
+                🔒
+            </div>
+            <h3 class="font-kids text-xl font-bold text-slate-800 mb-1">Verifikasi Orang Tua</h3>
+            <p class="text-xs text-slate-500 mb-4">Masukkan PIN Orang Tua (Default: <b>1234</b>) untuk keluar dari Mode Anak atau membuka Dashboard.</p>
+            
+            <input type="password" id="pin-input" inputmode="numeric" maxlength="4" placeholder="••••"
+                class="w-40 mx-auto block px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none font-kids text-2xl tracking-widest text-center mb-2">
+            <p id="pin-error" class="hidden text-xs font-bold text-rose-500 mb-3">PIN salah! Coba masukkan 1234.</p>
+
+            <div class="flex gap-2.5 mt-4">
+                <button onclick="app.closePinModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">
+                    Batal
+                </button>
+                <button onclick="app.verifyPin()" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl text-sm">
+                    Buka Kunci
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP STIKER PENYEMANGAT DARI ORANG TUA -->
+    <div id="encouragement-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl border-4 border-amber-400 shadow-2xl max-w-sm w-full p-6 text-center animate-pop">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 inline-block px-3 py-1 rounded-full mb-2">
+                💌 Pesan dari Ayah / Bunda
+            </div>
+            <div id="modal-sticker-emoji" class="text-7xl my-3 animate-bounce">🌟</div>
+            <h3 id="modal-sticker-text" class="font-kids text-2xl font-bold text-slate-800 mb-5">
+                Semangat Belajar! 🌟
+            </h3>
+            <button onclick="app.closeEncouragementModal()" class="btn-3d w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-kids font-bold text-lg py-3 rounded-2xl">
+                Siap! Terima Kasih 😊
+            </button>
+        </div>
+    </div>
+
+    <!-- POP-UP PERAYAAN SELESAI 30 SOAL -->
+    <div id="celebration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl border-4 border-emerald-400 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center animate-pop">
+            <div class="text-6xl mb-2 animate-bounce">🏆🎉</div>
+            <h2 class="font-kids text-2xl sm:text-3xl font-bold text-emerald-600 mb-1">Hebat Sekali!</h2>
+            <p id="celeb-subtitle" class="text-sm text-slate-600 mb-5">Kamu telah menyelesaikan semua 30 soal Seri 2!</p>
+
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 mb-5">
+                <p class="text-xs font-bold text-emerald-700 uppercase">Nilai Akhir Kamu</p>
+                <div id="celeb-score" class="font-kids text-5xl font-bold text-emerald-600 my-1">100</div>
+                <p id="celeb-detail" class="text-sm font-bold text-slate-700">Benar 30 dari 30 soal</p>
+            </div>
+
+            <button onclick="app.closeCelebrationModal()" class="btn-3d w-full bg-emerald-500 hover:bg-emerald-600 text-white font-kids font-bold text-lg py-3 rounded-2xl">
+                Selesai & Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI RESET JAWABAN -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center animate-pop">
+            <div class="text-4xl mb-2">🔄</div>
+            <h3 class="font-kids text-xl font-bold text-slate-800 mb-2">Reset Jawaban Mapel Ini?</h3>
+            <p class="text-sm text-slate-600 mb-6">Semua jawaban dan skor anak untuk mata pelajaran Seri 2 ini akan dihapus dari awal secara real-time.</p>
+            <div class="flex gap-3">
+                <button onclick="app.closeCustomModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl">
+                    Batal
+                </button>
+                <button id="custom-modal-confirm-btn" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-xl">
+                    Ya, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL QR CODE UNTUK SCAN PERANGKAT ANAK -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl border-4 border-sky-300 shadow-2xl max-w-sm w-full p-6 text-center animate-pop">
+            <div class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                <span>Pindai (Scan) dari HP / Tab Anak</span>
+            </div>
+            <h3 id="qr-modal-title" class="font-kids text-xl font-bold text-slate-800 mb-1">QR Code Latihan Seri 2</h3>
+            <p class="text-xs text-slate-500 mb-4">
+                Arahkan kamera HP/Tablet anak ke QR Code ini untuk langsung membuka mata pelajaran Seri 2 terpilih.
+            </p>
+
+            <div class="bg-white p-4 rounded-2xl border-2 border-dashed border-sky-300 inline-flex items-center justify-center mx-auto mb-3 shadow-inner">
+                <div id="qr-code-container"></div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-4">
+                <p class="text-[11px] font-bold text-slate-400 uppercase">Mapel Seri 2 & Kode Sesi</p>
+                <p id="qr-session-badge" class="font-kids text-base font-bold text-sky-700 tracking-wide">Matematika • SERI2A</p>
+                <p id="qr-url-preview" class="text-[10px] text-slate-400 truncate mt-0.5"></p>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button onclick="app.copyQrUrl()" class="flex-1 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Salin Link</span>
+                </button>
+                <button onclick="app.closeQrModal()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white text-sm font-bold px-5 py-3 rounded-2xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-xs sm:max-w-md">
+        Notifikasi
+    </div>
+
+    <script>
+        // =========================================================================
+        // METADATA 11 MATA PELAJARAN KELAS 1 SD — SERI 2
+        // =========================================================================
+        const SUBJECT_LIST = [
+            { id: 'matematika', num: 1, name: 'Matematika', icon: '🔢', desc: 'Bilangan 1–20, selisih, penjumlahan susun & bangun ruang' },
+            { id: 'senibudaya', num: 2, name: 'Seni Budaya', icon: '🎭', desc: 'Kesenian daerah, anyaman, lagu Nusantara & apresiasi' },
+            { id: 'adab', num: 3, name: 'Adab', icon: '🤲', desc: 'Adab belajar, menjaga lisan, bertetangga & kebersihan' },
+            { id: 'pai', num: 4, name: 'Pendidikan Agama Islam', icon: '🕌', desc: 'Surah pendek, sifat wajib Allah, kisah nabi & akhlak' },
+            { id: 'pancasila', num: 5, name: 'Pancasila', icon: '🦅', desc: 'Makna sila Pancasila, kerja sama, hak & kewajiban' },
+            { id: 'inggris', num: 6, name: 'Bahasa Inggris', icon: '🇬🇧', desc: 'Days, weather, food, toys, verbs & simple sentences' },
+            { id: 'banjar', num: 7, name: 'Bahasa Banjar', icon: '🛶', desc: 'Ungkapan harian Banjar, alam Banua, buah & sifat' },
+            { id: 'senirupa', num: 8, name: 'Seni Rupa', icon: '🎨', desc: 'Pola, mozaik, anyaman kertas, gradasi & karya 3D' },
+            { id: 'senimusik', num: 9, name: 'Seni Musik', icon: '🎵', desc: 'Pola irama, tinggi rendah nada, lagu wajib & ansambel' },
+            { id: 'pjok', num: 10, name: 'PJOK', icon: '⚽', desc: 'Kebugaran jasmani, senam lantai dasar, renang & gizi' },
+            { id: 'indonesia', num: 11, name: 'Bahasa Indonesia', icon: '📚', desc: 'Huruf kapital, suku kata baru, ungkapan & cerita pendek' }
+        ];
+
+        // =========================================================================
+        // BANK 330 SOAL BARU — SERI 2 (11 MATA PELAJARAN × 30 SOAL, TANPA GAMBAR)
+        // Format: [kategori, pertanyaan, [Opsi A, Opsi B, Opsi C], kunciIndex, penjelasan]
+        // =========================================================================
+        const RAW_QUESTION_BANKS_SERI2 = {
+            // 1. MATEMATIKA SERI 2 (30 SOAL BARU)
+            matematika: [
+                ["🔢 Membilang & Urutan", "Bilangan yang berada tepat di antara 13 dan 15 adalah...", ["12", "14", "16"], 1, "Urutan bilangan adalah 13, 14, 15."],
+                ["🔢 Membilang & Urutan", "Bilangan yang terletak tepat sebelum bilangan 20 adalah...", ["18", "19", "21"], 1, "Sebelum bilangan 20 adalah 19."],
+                ["🔢 Membilang & Urutan", "Urutan bilangan 17, 11, 20, 14 dari yang paling besar adalah...", ["20, 17, 14, 11", "11, 14, 17, 20", "17, 20, 14, 11"], 0, "Bilangan terbesar adalah 20, lalu 17, 14, dan 11."],
+                ["🔢 Membilang & Urutan", "Bilangan 12 bernilai ... daripada bilangan 19.", ["Lebih kecil", "Lebih besar", "Sama banyak"], 0, "12 lebih kecil daripada 19."],
+                ["🔢 Nilai Tempat", "Bilangan yang terdiri dari 1 puluhan dan 9 satuan adalah...", ["91", "19", "10"], 1, "1 puluhan (10) + 9 satuan (9) = 19."],
+                ["🔢 Nilai Tempat", "Pada bilangan 14, angka yang menempati nilai tempat satuan adalah...", ["1", "4", "10"], 1, "Pada bilangan 14, angka 1 adalah puluhan dan angka 4 adalah satuan."],
+                ["➕ Penjumlahan", "Hasil penjumlahan dari 6 + 7 adalah...", ["12", "13", "14"], 1, "6 ditambah 7 sama dengan 13."],
+                ["➕ Penjumlahan", "Hasil penjumlahan dari 9 + 8 adalah...", ["16", "17", "18"], 1, "9 + 1 = 10, lalu 10 + 7 = 17."],
+                ["➕ Penjumlahan", "Di keranjang ada 8 jeruk. Ibu memasukkan 5 jeruk lagi. Jumlah jeruk sekarang...", ["12 jeruk", "13 jeruk", "14 jeruk"], 1, "8 + 5 = 13 jeruk."],
+                ["➕ Penjumlahan", "Bilangan yang tepat untuk melengkapi 11 + ... = 16 adalah...", ["4", "5", "6"], 1, "11 ditambah 5 sama dengan 16."],
+                ["➕ Penjumlahan", "Hasil penjumlahan tiga bilangan 3 + 4 + 5 adalah...", ["11", "12", "13"], 1, "3 + 4 = 7, lalu 7 + 5 = 12."],
+                ["➖ Pengurangan", "Hasil pengurangan dari 14 - 5 adalah...", ["8", "9", "10"], 1, "14 dikurangi 5 sama dengan 9."],
+                ["➖ Pengurangan", "Hasil pengurangan dari 17 - 9 adalah...", ["7", "8", "9"], 1, "17 dikurangi 9 sama dengan 8."],
+                ["➖ Pengurangan", "Ayah membeli 12 roti. Sebanyak 4 roti dimakan adik. Sisa roti ayah adalah...", ["7 roti", "8 roti", "9 roti"], 1, "12 dikurangi 4 sama dengan 8 roti."],
+                ["➖ Pengurangan", "Selisih antara bilangan 15 dan 9 adalah...", ["5", "6", "7"], 1, "Selisih dicari dengan pengurangan: 15 - 9 = 6."],
+                ["➖ Pengurangan", "Hasil dari 20 - 10 adalah...", ["5", "10", "15"], 1, "20 dikurangi 10 sama dengan 10."],
+                ["🔷 Bangun Datar & Ruang", "Bangun datar yang memiliki 4 sisi sama panjang dan 4 sudut siku-siku adalah...", ["Persegi", "Segitiga", "Lingkaran"], 0, "Persegi memiliki keempat sisi yang sama panjang."],
+                ["🔷 Bangun Datar & Ruang", "Bangun datar yang tidak memiliki titik sudut sama sekali adalah...", ["Segitiga", "Lingkaran", "Persegi panjang"], 1, "Lingkaran hanya memiliki satu sisi lengkung tanpa titik sudut."],
+                ["🔷 Bangun Datar & Ruang", "Kaleng susu dan gelas minum memiliki bentuk bangun ruang...", ["Tabung", "Kubus", "Bola"], 0, "Kaleng susu berbentuk tabung."],
+                ["🔷 Bangun Datar & Ruang", "Dadu permainan ular tangga berbentuk bangun ruang...", ["Kubus", "Kerucut", "Tabung"], 0, "Dadu memiliki 6 sisi persegi yang sama besar berbentuk kubus."],
+                ["📏 Pengukuran Panjang", "Mengukur lebar ruang kelas menggunakan rentangan kedua tangan ke samping disebut...", ["Depa", "Jengkal", "Hasta"], 0, "Depa adalah ukuran dari ujung jari tangan kanan ke ujung jari tangan kiri saat direntangkan."],
+                ["📏 Pengukuran Panjang", "Pohon kelapa tumbuh lebih ... daripada tanaman bunga mawar.", ["Tinggi", "Pendek", "Tipis"], 0, "Pohon kelapa jauh lebih tinggi daripada tanaman bunga mawar."],
+                ["⚖️ Pengukuran Berat", "Di antara semangka, jeruk, dan stroberi, buah yang paling berat adalah...", ["Stroberi", "Jeruk", "Semangka"], 2, "Semangka berukuran paling besar dan paling berat."],
+                ["⚖️ Pengukuran Berat", "Satu buah bantal kapas terasa lebih ... daripada satu buah batu bata.", ["Ringan", "Berat", "Keras"], 0, "Bantal kapas lebih ringan dibandingkan batu bata."],
+                ["⏰ Mengenal Waktu", "Jika hari ini hari Kamis, maka besok adalah hari...", ["Rabu", "Jumat", "Sabtu"], 1, "Setelah hari Kamis adalah hari Jumat."],
+                ["⏰ Mengenal Waktu", "Jika hari ini hari Senin, maka kemarin adalah hari...", ["Minggu", "Selasa", "Rabu"], 0, "Sebelum hari Senin adalah hari Minggu."],
+                ["⏰ Mengenal Waktu", "Bulan pertama dalam kalender Masehi adalah bulan...", ["Januari", "Februari", "Desember"], 0, "Urutan bulan dimulai dari Januari."],
+                ["🔁 Pola Bilangan", "Bilangan loncat 3 yang tepat untuk melengkapi 3 — 6 — ... — 12 adalah...", ["8", "9", "10"], 1, "Pola ditambah 3: 3, 6, 9, 12."],
+                ["🔁 Pola Bilangan", "Bilangan yang melengkapi pola hitung mundur 10 — 8 — 6 — ... — 2 adalah...", ["5", "4", "3"], 1, "Pola dikurangi 2: 10, 8, 6, 4, 2."],
+                ["🧮 Soal Cerita", "Lani memiliki 7 pensil warna dan Dito memiliki 8 pensil warna. Jumlah pensil warna mereka berdua adalah...", ["14 pensil", "15 pensil", "16 pensil"], 1, "7 + 8 = 15 pensil warna."]
+            ],
+
+            // 2. SENI BUDAYA SERI 2 (30 SOAL BARU)
+            senibudaya: [
+                ["💃 Seni Tari Nusantara", "Tari Jaipong yang gerakannya lincah dan bersemangat berasal dari...", ["Jawa Barat", "Aceh", "Papua"], 0, "Tari Jaipong adalah tarian tradisional masyarakat Sunda, Jawa Barat."],
+                ["💃 Seni Tari Nusantara", "Tari Tor-Tor adalah tarian tradisional yang berasal dari daerah...", ["Sumatera Utara", "Bali", "Kalimantan Barat"], 0, "Tari Tor-Tor berasal dari masyarakat Batak, Sumatera Utara."],
+                ["💃 Seni Tari Nusantara", "Tari Gambyong yang lemah gemulai berasal dari provinsi...", ["Jawa Tengah", "Riau", "Maluku"], 0, "Tari Gambyong berasal dari Surakarta, Jawa Tengah."],
+                ["💃 Gerak Tari Dasar", "Menirukan gerakan kelinci melompat dilakukan dengan menekuk kedua...", ["Lutut lalu meloncat", "Siku ke belakang", "Leher ke samping"], 0, "Kelinci bergerak meloncat menggunakan kedua kakinya."],
+                ["💃 Gerak Tari Dasar", "Gerakan tangan melambai pelan ke atas menirukan gerak...", ["Padi tertiup angin", "Batu diam", "Meja kayu"], 0, "Batang padi yang lentur melambai saat tertiup angin."],
+                ["💃 Gerak Tari Dasar", "Dalam menari berkelompok, semua penari harus bergerak dengan...", ["Kompak dan serasi", "Saling berebut tempat", "Terburu-buru sendiri"], 0, "Kekompakan membuat tarian kelompok terlihat indah."],
+                ["👕 Rumah & Pakaian Adat", "Rumah adat Joglo yang memiliki tiang penyangga utama di tengah berasal dari...", ["Jawa Tengah / Yogyakarta", "Papua", "Aceh"], 0, "Rumah Joglo adalah rumah adat khas masyarakat Jawa."],
+                ["👕 Rumah & Pakaian Adat", "Pakaian adat kebaya dan beskap umumnya dikenakan oleh masyarakat daerah...", ["Jawa", "Papua", "Nusa Tenggara Timur"], 0, "Kebaya dan beskap adalah pakaian adat tradisional Jawa."],
+                ["👕 Rumah & Pakaian Adat", "Kain Songket yang ditenun dengan benang emas berasal dari daerah...", ["Palembang (Sumatera Selatan)", "Yogyakarta", "Banten"], 0, "Songket Palembang terkenal indah dengan hiasan benang emas."],
+                ["🎶 Lagu Daerah Indonesia", "Lagu daerah 'Rasa Sayange' berasal dari kepulauan...", ["Maluku", "Jawa Barat", "Kalimantan Tengah"], 0, "Rasa Sayange adalah lagu rakyat yang terkenal dari Maluku."],
+                ["🎶 Lagu Daerah Indonesia", "Lagu daerah 'Suwe Ora Jamu' berasal dari...", ["Jawa Tengah / Yogyakarta", "Sumatera Barat", "Sulawesi Utara"], 0, "Suwe Ora Jamu diciptakan oleh R.C. Hardjosubroto dari Jawa."],
+                ["🎶 Lagu Daerah Indonesia", "Lagu daerah 'Kampung Nan Jauh Di Mato' berasal dari provinsi...", ["Sumatera Barat", "Bali", "Lampung"], 0, "Kampung Nan Jauh Di Mato adalah lagu daerah Minangkabau, Sumatera Barat."],
+                ["🎶 Lagu Daerah Indonesia", "Lagu anak 'Pok Ame-Ame' dinyanyikan sambil melakukan gerakan...", ["Tepuk tangan berpasangan", "Tidur telentang", "Berlari keliling lapangan"], 0, "Pok Ame-Ame adalah permainan lagu anak sambil bertepuk tangan."],
+                ["🥁 Alat Musik Nusantara", "Alat musik Kolintang yang terbuat dari bilah kayu dan dipukul berasal dari...", ["Sulawesi Utara", "Jawa Timur", "Aceh"], 0, "Kolintang adalah alat musik tradisional Minahasa, Sulawesi Utara."],
+                ["🥁 Alat Musik Nusantara", "Alat musik Tifa yang bentuknya mirip kendang panjang berasal dari...", ["Papua dan Maluku", "Jawa Barat", "Sumatera Barat"], 0, "Tifa adalah alat musik pukul tradisional dari Papua dan Maluku."],
+                ["🥁 Alat Musik Nusantara", "Alat musik Gamelan terdiri dari gong, bonang, dan saron yang dimainkan dengan cara...", ["Dipukul menggunakan pemukul khusus", "Ditiup", "Digoyang"], 0, "Sebagian besar instrumen gamelan dibunyikan dengan cara dipukul."],
+                ["🥁 Alat Musik Nusantara", "Alat musik Rebab menghasilkan bunyi merdu dengan cara...", ["Digesek", "Ditiup", "Ditepuk"], 0, "Rebab adalah alat musik tradisional berdawai yang digesek."],
+                ["🎭 Seni Pertunjukan", "Seni teater tradisional masyarakat Betawi (Jakarta) disebut...", ["Lenong", "Ketoprak", "Ludruk"], 0, "Lenong adalah kesenian teater rakyat Betawi."],
+                ["🎭 Seni Pertunjukan", "Boneka raksasa khas budaya Betawi yang diarak pada acara perayaan adalah...", ["Ondel-ondel", "Wayang golek", "Barongsai"], 0, "Ondel-ondel adalah ikon budaya masyarakat Betawi, Jakarta."],
+                ["✂️ Prakarya & Kerajinan", "Membuat hiasan bingkai foto menggunakan cangkang kerang memanfaatkan bahan dari...", ["Pantai / alam", "Toko besi", "Pabrik kaca"], 0, "Cangkang kerang merupakan bahan alam dari pantai."],
+                ["✂️ Prakarya & Kerajinan", "Seni menyilangkan bilah bambu atau potongan kertas secara teratur disebut...", ["Menganyam", "Memahat", "Melukis"], 0, "Menganyam menyilangkan bahan lungsi dan pakan menjadi pola indah."],
+                ["✂️ Prakarya & Kerajinan", "Kertas lipat berwarna-warni yang sering dipakai untuk membuat kerajinan disebut kertas...", ["Origami", "Amplas", "Karton tebal"], 0, "Kertas origami memiliki warna cerah dan mudah dilipat."],
+                ["💃 Unsur Pendukung Tari", "Iringan musik dalam sebuah tarian berguna untuk mengatur...", ["Irama dan suasana tarian", "Ukuran panggung", "Warna lampu saja"], 0, "Musik membantu penari menyesuaikan ketukan gerak dan suasana."],
+                ["💃 Unsur Pendukung Tari", "Selendang, kipas, dan piring yang dibawa penari saat menari disebut...", ["Properti tari", "Alat tulis", "Alat masak"], 0, "Properti tari adalah perlengkapan yang digunakan penari di atas panggung."],
+                ["🤝 Sikap Menghargai Budaya", "Wayang kulit dan batik Indonesia telah diakui dunia sebagai warisan budaya yang harus kita...", ["Jaga dan lestarikan", "Biarkan rusak", "Sembunyikan"], 0, "Generasi muda wajib melestarikan budaya bangsa."],
+                ["🤝 Sikap Menghargai Budaya", "Jika teman berasal dari suku yang berbeda dengan kita, sikap kita sebaiknya...", ["Berteman baik dan saling menghormati", "Menjauhinya", "Mengejek bahasanya"], 0, "Persahabatan tidak memandang perbedaan suku bangsa."],
+                ["🎨 Karya Seni Nusantara", "Wayang Golek yang terbuat dari kayu dan dimainkan dalang berasal dari daerah...", ["Jawa Barat (Sunda)", "Bali", "Aceh"], 0, "Wayang Golek adalah kesenian tradisional Sunda, Jawa Barat."],
+                ["🎨 Karya Seni Nusantara", "Ukiran kayu yang sangat terkenal keindahan detailnya berasal dari kota...", ["Jepara (Jawa Tengah)", "Surabaya", "Bandung"], 0, "Jepara terkenal sebagai kota seni ukir kayu di Indonesia."],
+                ["🎨 Karya Seni Nusantara", "Motif batik Parang dan Kawung merupakan motif batik klasik yang berasal dari...", ["Yogyakarta dan Surakarta", "Papua", "Maluku"], 0, "Parang dan Kawung adalah motif batik klasik dari Keraton Jawa."],
+                ["🎨 Karya Seni Nusantara", "Menyaksikan pertunjukan seni daerah dengan tertib menunjukkan sikap...", ["Menghargai seniman", "Tidak peduli", "Mengganggu acara"], 0, "Menonton dengan tertib menghormati para penampil seni."]
+            ],
+
+            // 3. ADAB SERI 2 (30 SOAL BARU)
+            adab: [
+                ["👨‍👩‍👧 Adab di Rumah", "Ketika ayah atau ibu baru pulang bekerja, adab anak yang baik adalah...", ["Menyambut dengan senyum dan mengucap salam", "Pura-pura tidak melihat", "Langsung meminta uang"], 0, "Menyambut orang tua dengan ramah membuat rasa lelah mereka berkurang."],
+                ["👨‍👩‍👧 Adab di Rumah", "Jika ingin masuk ke dalam kamar tidur orang tua, kita harus...", ["Mengetuk pintu dan meminta izin terlebih dahulu", "Langsung membuka pintu keras-keras", "Mengintip dari jendela"], 0, "Mengetuk pintu dan meminta izin menghormati privasi orang tua."],
+                ["👨‍👩‍👧 Adab di Rumah", "Saat orang tua menasihati kesalahan kita, sikap yang terpuji adalah...", ["Mendengarkan dengan sopan dan memperbaikinya", "Membantah dengan suara keras", "Menutup telinga"], 0, "Nasihat orang tua bertujuan agar kita menjadi anak yang lebih baik."],
+                ["👨‍👩‍👧 Adab di Rumah", "Terhadap adik yang lebih kecil di rumah, kakak sebaiknya bersikap...", ["Menyayangi dan membimbing dengan sabar", "Sering menjahili hingga menangis", "Merebut mainannya"], 0, "Kakak menjadi teladan kasih sayang bagi adiknya."],
+                ["🏫 Adab di Sekolah", "Sebelum bel masuk kelas berbunyi, siswa piket bertugas...", ["Membersihkan papan tulis dan menyapu lantai kelas", "Bermain kejar-kejaran di kelas", "Mencoret-coret meja"], 0, "Melaksanakan tugas piket menciptakan kelas yang bersih dan nyaman."],
+                ["🏫 Adab di Sekolah", "Jika menemukan uang atau pensil teman yang jatuh di kelas, sikap kita adalah...", ["Mengembalikannya kepada pemilik atau menyerahkan ke guru", "Menyimpannya diam-diam di tas", "Membuangnya"], 0, "Mengembalikan barang temuan adalah wujud sifat amanah dan jujur."],
+                ["🏫 Adab di Sekolah", "Saat teman sedang menjawab pertanyaan dari Ibu Guru, kita sebaiknya...", ["Mendengarkan dan menghargai jawabannya", "Menyoraki jika jawabannya salah", "Mengobrol sendiri"], 0, "Menghargai teman yang berbicara menciptakan suasana belajar yang baik."],
+                ["🍽️ Adab Makan & Minum", "Ketika mengambil makanan di meja makan, kita mengambil secukupnya agar...", ["Makanan habis dan tidak terbuang sia-sia", "Teman tidak kebagian", "Piring penuh tumpah"], 0, "Mengambil makanan secukupnya menghindari sifat mubazir."],
+                ["🍽️ Adab Makan & Minum", "Jika makanan yang disajikan terasa masih panas, sebaiknya kita...", ["Menunggunya hingga hangat, tidak meniupnya keras-keras", "Langsung menelannya", "Membuangnya"], 0, "Menunggu makanan agak dingin lebih aman dan sopan."],
+                ["🍽️ Adab Makan & Minum", "Setelah selesai makan, kita mengucap syukur dengan membaca...", ["Doa sesudah makan (Alhamdulillah)", "Doa masuk masjid", "Doa naik kendaraan"], 0, "Membaca doa sesudah makan mensyukuri nikmat makanan dari Tuhan."],
+                ["🤝 Adab Berteman & Bertetangga", "Jika tetangga di sebelah rumah sedang sakit, adab yang baik adalah...", ["Menjenguk dan mendoakan agar cepat sembuh", "Membuat suara bising di depan rumahnya", "Menertawakannya"], 0, "Menjenguk orang sakit mempererat tali persaudaraan antar tetangga."],
+                ["🤝 Adab Berteman & Bertetangga", "Saat meminjam penghapus atau penggaris milik teman, kita harus...", ["Meminta izin terlebih dahulu dan mengembalikannya", "Mengambil tanpa bilang", "Merusaknya"], 0, "Meminta izin sebelum meminjam menjaga kepercayaan teman."],
+                ["🤝 Adab Berteman & Bertetangga", "Dalam permainan bersama teman, jika kita kalah bermain, sikap kita adalah...", ["Berlapang dada dan memberi selamat kepada pemenang", "Marah dan merusak permainan", "Menangis sambil memukul"], 0, "Sikap sportif membuat kita disukai banyak teman."],
+                ["🗣️ Adab Berbicara", "Berbicara dengan kata-kata yang kasar dan mengejek teman adalah perbuatan yang...", ["Dilarang karena menyakiti hati orang lain", "Boleh dilakukan saat bercanda", "Membanggakan"], 0, "Kata-kata yang buruk dapat melukai perasaan teman."],
+                ["🗣️ Adab Berbicara", "Jika berjanji kepada teman atau orang tua, kita wajib...", ["Menepatinya dengan sungguh-sungguh", "Melupakannya", "Mencari alasan"], 0, "Menepati janji adalah ciri anak yang dapat dipercaya."],
+                ["🚶 Adab di Jalan & Tempat Umum", "Saat berjalan di tempat umum, kita menjaga kebersihan dengan cara...", ["Membuang sampah di tempat sampah", "Membuang bungkus jajan di jalan", "Meludah sembarangan"], 0, "Membuang sampah pada tempatnya menjaga kebersihan lingkungan umum."],
+                ["🚶 Adab di Jalan & Tempat Umum", "Ketika mengantre membeli makanan di kantin sekolah, adab yang baik adalah...", ["Berdiri antre dengan sabar dan tertib", "Menyerobot barisan paling depan", "Mendorong teman di depan"], 0, "Budaya antre melatih kedisiplinan dan menghormati hak orang lain."],
+                ["🚶 Adab di Jalan & Tempat Umum", "Saat naik kendaraan umum atau bus sekolah, jika ada nenek yang berdiri, sebaiknya kita...", ["Memberikan tempat duduk kita kepada nenek tersebut", "Pura-pura tidur", "Memalingkan wajah"], 0, "Mendahulukan orang lanjut usia adalah adab yang sangat mulia."],
+                ["📚 Adab Menuntut Ilmu", "Sebelum memulai belajar di kelas maupun di rumah, kita diawali dengan...", ["Membaca doa memohon ilmu yang bermanfaat", "Langsung menutup buku", "Bermain telepon genggam"], 0, "Berdoa sebelum belajar membantu hati tenang dan fokus."],
+                ["📚 Adab Menuntut Ilmu", "Alat-alat sekolah seperti buku, pensil, dan penggaris setelah selesai belajar sebaiknya...", ["Dirapikan kembali ke dalam tas sekolah", "Ditinggal berserakan di lantai", "Dilempar ke kolong meja"], 0, "Merapikan peralatan sekolah memudahkan kita saat berangkat besok pagi."],
+                ["🛌 Adab Tidur & Istirahat", "Posisi tidur yang dianjurkan agar sehat dan nyaman adalah miring ke sebelah...", ["Kanan", "Tengkurap", "Berdiri"], 0, "Tidur miring ke kanan baik untuk kesehatan jantung dan pencernaan."],
+                ["🛌 Adab Tidur & Istirahat", "Saat menguap karena mengantuk di depan orang lain, sebaiknya kita...", ["Menutup mulut dengan punggung tangan", "Membuka mulut lebar-lebar sambil bersuara keras", "Mengarahkannya ke wajah teman"], 0, "Menutup mulut saat menguap menjaga kesopanan."],
+                ["🚿 Adab Kebersihan Diri", "Mandi secara teratur, menyisir rambut, dan memakai pakaian bersih adalah adab menjaga...", ["Kebersihan dan kerapian diri", "Mainan baru", "Sepeda"], 0, "Penampilan yang bersih dan rapi mencerminkan anak yang disiplin."],
+                ["🌱 Adab terhadap Tanaman", "Tanaman bunga di halaman rumah dan sekolah perlu kita rawat dengan cara...", ["Menyiramnya secara teratur dan tidak memetik bunganya sembarangan", "Menginjak-injak tanamannya", "Mencabut daunnya"], 0, "Menjaga tanaman membuat lingkungan sejuk dan asri."],
+                ["🎁 Adab Berbagi", "Ketika membawa bekal kue lebih di sekolah, adab yang terpuji adalah...", ["Berbagi dengan teman di sebelah kita", "Memakannya sambil memamerkan ke teman", "Membuang sisanya"], 0, "Berbagi makanan menumbuhkan rasa kasih sayang antar teman."],
+                ["🕰️ Adab Menghargai Waktu", "Waktu luang di rumah setelah selesai mengerjakan PR sebaiknya digunakan untuk...", ["Membaca buku cerita atau membantu orang tua", "Bermain sepanjang malam tanpa tidur", "Bermalas-malasan"], 0, "Mengisi waktu dengan kegiatan bermanfaat melatih kebiasaan baik."],
+                ["📱 Adab Menggunakan Gawai", "Jika diizinkan orang tua menggunakan tablet atau HP untuk belajar, kita harus...", ["Menggunakannya sesuai waktu yang disepakati orang tua", "Memakainya diam-diam hingga larut malam", "Membuka sembarang aplikasi"], 0, "Mematuhi aturan waktu layar menjaga kesehatan mata anak."],
+                ["🤝 Adab Menerima Tamu", "Jika ada tamu datang berkunjung ke rumah saat ayah ibu di dalam, kita...", ["Mempersilakan tamu duduk dengan sopan lalu memanggil orang tua", "Menutup pintu di depan tamu", "Berteriak dari ruang tamu"], 0, "Memuliakan tamu adalah perbuatan yang sangat terpuji."],
+                ["🙏 Adab Bersyukur", "Ketika mendapat nilai bagus dalam ulangan, sikap anak yang beradab adalah...", ["Mengucap syukur kepada Tuhan dan tetap rendah hati", "Menyombongkan diri dan mengejek teman", "Berhenti belajar"], 0, "Rendah hati dan bersyukur membuat ilmu semakin bertambah."],
+                ["💖 Adab Kasih Sayang", "Kunci utama agar disayangi oleh Allah, orang tua, guru, dan teman adalah...", ["Berakhlak mulia dan sopan santun setiap hari", "Selalu menang sendiri", "Suka marah-marah"], 0, "Akhlak yang baik adalah perhiasan paling indah bagi setiap anak."]
+            ],
+
+            // 4. PENDIDIKAN AGAMA ISLAM SERI 2 (30 SOAL BARU)
+            pai: [
+                ["☪️ Kalimat Tayyibah", "Ketika melihat keindahan alam ciptaan Allah Swt. seperti gunung dan pelangi, kita mengucap...", ["Subhanallah (Maha Suci Allah)", "Innalillahi", "Astaghfirullah"], 0, "Subhanallah artinya Maha Suci Allah atas segala ciptaan-Nya."],
+                ["☪️ Kalimat Tayyibah", "Jika kita melakukan kesalahan atau dosa, kita segera memohon ampun kepada Allah dengan membaca...", ["Astaghfirullahal 'azhim", "Alhamdulillah", "Masya Allah"], 0, "Istighfar memohon ampunan kepada Allah Swt."],
+                ["☪️ Kalimat Tayyibah", "Ketika mendengar kabar musibah atau ada orang yang meninggal dunia, kita mengucapkan...", ["Inna lillahi wa inna ilaihi raji'un", "Alhamdulillah", "Allahu Akbar"], 0, "Kalimat istirja' mengingatkan bahwa semua berasal dan kembali kepada Allah."],
+                ["☪️ Rukun Iman", "Rukun Iman yang kedua adalah iman kepada...", ["Malaikat-malaikat Allah", "Hari Kiamat", "Qada dan Qadar"], 0, "Urutan Rukun Iman: 1. Allah, 2. Malaikat, 3. Kitab, 4. Rasul, 5. Hari Kiamat, 6. Qada & Qadar."],
+                ["☪️ Rukun Iman", "Rukun Iman yang ketiga adalah iman kepada...", ["Kitab-kitab Allah", "Malaikat", "Nabi dan Rasul"], 0, "Kitab-kitab Allah meliputi Taurat, Zabur, Injil, dan Al-Qur'an."],
+                ["☪️ Rukun Iman", "Malaikat yang bertugas membagikan rezeki dan menurunkan hujan adalah malaikat...", ["Mikail", "Jibril", "Ridwan"], 0, "Malaikat Mikail bertugas mengatur rezeki bagi makhluk hidup."],
+                ["🕌 Rukun Islam", "Rukun Islam yang ketiga adalah menunaikan...", ["Zakat", "Haji", "Puasa"], 0, "Urutan Rukun Islam: 1. Syahadat, 2. Shalat, 3. Zakat, 4. Puasa, 5. Haji."],
+                ["🕌 Rukun Islam", "Rukun Islam yang kelima adalah menunaikan ibadah haji ke Baitullah bagi yang...", ["Mampu", "Masih bayi", "Malas"], 0, "Ibadah haji diwajibkan sekali seumur hidup bagi muslim yang mampu."],
+                ["🕌 Ibadah Shalat", "Shalat fardhu yang dikerjakan pada waktu siang hari sebanyak 4 rakaat adalah shalat...", ["Dzuhur", "Subuh", "Maghrib"], 0, "Shalat Dzuhur dikerjakan di tengah hari sebanyak 4 rakaat."],
+                ["🕌 Ibadah Shalat", "Gerakan membungkukkan badan dengan kedua tangan memegang lutut dalam shalat disebut...", ["Rukuk", "Sujud", "I'tidal"], 0, "Rukuk dilakukan dengan punggung lurus dan tangan memegang lutut."],
+                ["🕌 Ibadah Shalat", "Gerakan meletakkan dahi, hidung, kedua telapak tangan, lutut, dan ujung kaki ke lantai disebut...", ["Sujud", "Rukuk", "Takbiratul ihram"], 0, "Sujud adalah saat seorang hamba paling dekat dengan Allah Swt."],
+                ["🕌 Ibadah Shalat", "Panggilan untuk mengajak umat Islam melaksanakan shalat berjamaah di masjid disebut...", ["Adzan", "Iqamah", "Khutbah"], 0, "Adzan dikumandangkan oleh muadzin saat waktu shalat tiba."],
+                ["📖 Al-Qur'an & Surah Pendek", "Surah Al-Fatihah terdiri dari berapa ayat?", ["7 ayat", "5 ayat", "4 ayat"], 0, "Surah Al-Fatihah terdiri dari 7 ayat."],
+                ["📖 Al-Qur'an & Surah Pendek", "Arti dari nama surah 'An-Nas' adalah...", ["Manusia", "Waktu Subuh", "Pertolongan"], 0, "An-Nas artinya manusia, memohon perlindungan Allah dari kejahatan."],
+                ["📖 Al-Qur'an & Surah Pendek", "Surah Al-Kautsar mengajarkan kita untuk mendirikan shalat dan...", ["Berkurban", "Bermalas-malasan", "Berteriak"], 0, "Ayat 2 Al-Kautsar: 'Fashalli lirabbika wanhar' (Maka dirikanlah shalat dan berkurbanlah)."],
+                ["🔤 Huruf Hijaiyah", "Tanda baca huruf hijaiyah berbentuk seperti angka 9 kecil di atas huruf yang berbunyi 'u' disebut...", ["Dhammah", "Fathah", "Kasrah"], 0, "Dhammah berbunyi 'u' (contoh: بُ dibaca bu)."],
+                ["🔤 Huruf Hijaiyah", "Tanda baca huruf hijaiyah yang mematikan bunyi huruf (tanda mati) disebut...", ["Sukun", "Tasydid", "Tanwin"], 0, "Sukun menandakan huruf konsonan mati."],
+                ["💧 Bersuci (Wudhu)", "Urutan pertama saat berwudhu setelah membaca basmalah dan niat adalah...", ["Membasuh kedua telapak tangan", "Membasuh kaki", "Mengusap kepala"], 0, "Berwudhu diawali niat, basmalah, dan membasuh telapak tangan."],
+                ["💧 Bersuci (Wudhu)", "Anggota tubuh yang dibasuh terakhir kali dalam urutan wudhu adalah...", ["Kedua kaki hingga mata kaki", "Wajah", "Kedua tangan hingga siku"], 0, "Urutan terakhir wudhu adalah membasuh kedua kaki hingga mata kaki."],
+                ["💧 Bersuci (Wudhu)", "Jika tidak ada air untuk berwudhu karena sakit atau kekeringan, bersuci dapat diganti dengan...", ["Tayamum menggunakan debu suci", "Mandi air hujan", "Tidur saja"], 0, "Tayamum adalah keringanan bersuci menggunakan debu yang bersih."],
+                ["🌟 Asmaul Husna", "Asmaul Husna 'Al-Malik' artinya Allah Maha...", ["Merajai / Penguasa", "Melihat", "Pengampun"], 0, "Al-Malik artinya Allah adalah Raja dari segala raja."],
+                ["🌟 Asmaul Husna", "Asmaul Husna 'Al-Quddus' artinya Allah Maha...", ["Suci", "Besar", "Kaya"], 0, "Al-Quddus artinya Allah Maha Suci dari segala kekurangan."],
+                ["👑 Kisah Nabi & Rasul", "Nabi yang tidak mempan dibakar api oleh Raja Namrud atas izin Allah Swt. adalah Nabi...", ["Ibrahim a.s.", "Nuh a.s.", "Ismail a.s."], 0, "Allah menjadikan api terasa dingin dan menyelamatkan Nabi Ibrahim a.s."],
+                ["👑 Kisah Nabi & Rasul", "Putra Nabi Ibrahim a.s. yang sangat sabar dan taat kepada perintah Allah adalah Nabi...", ["Ismail a.s.", "Yusuf a.s.", "Daud a.s."], 0, "Kisah keteladanan Nabi Ibrahim dan Nabi Ismail menjadi dasar ibadah kurban."],
+                ["👑 Kisah Nabi & Rasul", "Ayah Nabi Muhammad saw. bernama...", ["Abdullah", "Abu Thalib", "Abdul Muthalib"], 0, "Ayah Nabi Muhammad saw. bernama Abdullah dan ibunya bernama Aminah."],
+                ["👑 Kisah Nabi & Rasul", "Kota kelahiran Nabi Muhammad saw. yang juga tempat berdirinya Ka'bah adalah...", ["Makkah", "Madinah", "Palestina"], 0, "Nabi Muhammad saw. lahir di kota Makkah pada tahun Gajah."],
+                ["🤲 Doa Sehari-hari", "Doa 'Allahumma barik lana fima razaqtana wa qina 'adzaban nar' dibaca sebelum...", ["Makan", "Tidur", "Masuk kamar mandi"], 0, "Doa tersebut memohon keberkahan rezeki makanan sebelum makan."],
+                ["🤲 Doa Sehari-hari", "Saat keluar dari rumah untuk pergi ke sekolah, kita membaca doa keluar rumah dimulai dengan...", ["Bismillahi tawakkaltu 'alallah", "Alhamdulillahilladzi ahyana", "Subhanakallahumma"], 0, "Artinya: Dengan nama Allah aku bertawakal kepada Allah."],
+                ["💖 Akhlak Terpuji", "Menyayangi anak yatim dan membantu fakir miskin adalah akhlak yang sangat dicintai oleh...", ["Nabi Muhammad saw. dan Allah Swt.", "Setan", "Orang sombong"], 0, "Rasulullah saw. sangat mencintai orang yang menyayangi anak yatim."],
+                ["💖 Akhlak Terpuji", "Jika melihat teman kesusahan membawa buku yang berat, sikap kita adalah...", ["Segera menawarkan bantuan dengan ikhlas", "Membiarkannya jatuh", "Menertawakannya"], 0, "Tolong-menolong dalam kebaikan adalah perintah agama."]
+            ],
+
+            // 5. PANCASILA SERI 2 (30 SOAL BARU)
+            pancasila: [
+                ["🦅 Lambang & Dasar Negara", "Jumlah bulu pada masing-masing sayap burung Garuda Pancasila adalah...", ["17 helai", "8 helai", "45 helai"], 0, "17 helai bulu pada sayap melambangkan tanggal 17 kemerdekaan Indonesia."],
+                ["🦅 Lambang & Dasar Negara", "Jumlah bulu pada ekor burung Garuda Pancasila adalah...", ["8 helai", "17 helai", "19 helai"], 0, "8 helai bulu ekor melambangkan bulan ke-8 yaitu Agustus."],
+                ["🦅 Lambang & Dasar Negara", "Perisai yang berada di dada burung Garuda Pancasila berisi lambang dari...", ["Kelima sila Pancasila", "Nama-nama pulau", "Bendera negara lain"], 0, "Perisai memuat 5 simbol sila Pancasila."],
+                ["⭐ Bunyi & Simbol Sila", "Bunyi sila pertama Pancasila adalah...", ["Ketuhanan Yang Maha Esa", "Persatuan Indonesia", "Keadilan Sosial bagi Seluruh Rakyat Indonesia"], 0, "Sila ke-1 berbunyi Ketuhanan Yang Maha Esa."],
+                ["⭐ Bunyi & Simbol Sila", "Bunyi sila ketiga Pancasila adalah...", ["Persatuan Indonesia", "Kemanusiaan yang Adil dan Beradab", "Ketuhanan Yang Maha Esa"], 0, "Sila ke-3 dilambangkan Pohon Beringin dan berbunyi Persatuan Indonesia."],
+                ["⭐ Bunyi & Simbol Sila", "Sila yang berbunyi 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' adalah sila ke-...", ["5 (Lima)", "2 (Dua)", "4 (Empat)"], 0, "Sila ke-5 dilambangkan oleh padi dan kapas."],
+                ["⭐ Bunyi & Simbol Sila", "Mata rantai pada lambang sila kedua berbentuk persegi dan lingkaran yang saling...", ["Berkaitan / menyambung", "Terputus-putus", "Berjauhan"], 0, "Mata rantai yang menyambung melambangkan persaudaraan manusia."],
+                ["🇮🇩 Wawasan Kebangsaan", "Hari Kemerdekaan Republik Indonesia diperingati setiap tanggal...", ["17 Agustus", "28 Oktober", "1 Juni"], 0, "Indonesia merdeka pada tanggal 17 Agustus 1945."],
+                ["🇮🇩 Wawasan Kebangsaan", "Hari lahir Pancasila diperingati setiap tanggal...", ["1 Juni", "10 November", "21 April"], 0, "1 Juni diperingati sebagai Hari Lahir Pancasila."],
+                ["🙏 Penerapan Sila Pancasila", "Mengucapkan syukur kepada Tuhan atas kesehatan tubuh termasuk pengamalan sila ke-...", ["1 (Satu)", "3 (Tiga)", "4 (Empat)"], 0, "Bersyukur kepada Tuhan adalah pengamalan sila pertama."],
+                ["🤝 Penerapan Sila Pancasila", "Menjenguk teman sekelas yang sedang dirawat di rumah sakit mengamalkan sila ke-...", ["2 (Dua)", "1 (Satu)", "5 (Lima)"], 0, "Rasa kemanusiaan dan peduli sesama adalah pengamalan sila kedua."],
+                ["🇮🇩 Penerapan Sila Pancasila", "Mengikuti upacara bendera hari Senin dengan tertib mencerminkan sila ke-...", ["3 (Tiga)", "2 (Dua)", "4 (Empat)"], 0, "Cinta tanah air dan persatuan bangsa adalah pengamalan sila ketiga."],
+                ["🗣️ Penerapan Sila Pancasila", "Tidak memaksakan kehendak pribadi saat berdiskusi dengan teman mengamalkan sila ke-...", ["4 (Empat)", "1 (Satu)", "3 (Tiga)"], 0, "Menghargai keputusan bersama adalah pengamalan sila keempat."],
+                ["⚖️ Penerapan Sila Pancasila", "Menabung sebagian uang saku dan tidak boros termasuk pengamalan sila ke-...", ["5 (Lima)", "1 (Satu)", "2 (Dua)"], 0, "Hidup hemat dan tidak boros adalah pengamalan sila kelima."],
+                ["🏠 Aturan di Rumah", "Meminta izin kepada orang tua sebelum pergi bermain ke rumah teman adalah contoh...", ["Aturan di rumah", "Larangan belajar", "Hukuman"], 0, "Berpamitan agar orang tua tahu keberadaan kita dan tidak khawatir."],
+                ["🏠 Aturan di Rumah", "Jika aturan di rumah dipatuhi oleh seluruh anggota keluarga, maka suasana rumah menjadi...", ["Damai, nyaman, dan harmonis", "Berantakan", "Ramai pertengkaran"], 0, "Kepatuhan terhadap aturan menciptakan kedamaian keluarga."],
+                ["🏫 Aturan di Sekolah", "Membuang sampah bungkus makanan ke tempat sampah di sekolah adalah kewajiban...", ["Semua warga sekolah", "Guru saja", "Penjaga sekolah saja"], 0, "Kebersihan sekolah adalah tanggung jawab bersama seluruh warga sekolah."],
+                ["🏫 Aturan di Sekolah", "Saat Ibu Guru sedang menulis di papan tulis, siswa sebaiknya...", ["Memperhatikan dan mencatat dengan rapi", "Berlari keluar kelas", "Berteriak-teriak"], 0, "Tertib saat pelajaran menghormati guru dan teman belajar."],
+                ["🤝 Kerja Sama & Gotong Royong", "Kerja bakti membersihkan selokan dan taman lingkungan RT adalah contoh...", ["Gotong royong di masyarakat", "Pertandingan olahraga", "Lomba menyanyi"], 0, "Gotong royong adalah ciri khas budaya bangsa Indonesia."],
+                ["🤝 Kerja Sama & Gotong Royong", "Mengangkat meja guru yang berat di kelas akan lebih mudah jika dilakukan...", ["Bersama-sama teman", "Sendirian dengan dipaksa", "Dibiarkan saja"], 0, "Kerja sama membuat pekerjaan berat menjadi ringan."],
+                ["🆔 Keragaman di Indonesia", "Indonesia memiliki beragam suku bangsa, seperti suku Jawa, Sunda, Batak, Dayak, dan Banjar. Kita tetap satu...", ["Bangsa Indonesia", "Kelas saja", "Sekolah saja"], 0, "Meskipun berbeda suku, kita tetap satu bangsa Indonesia."],
+                ["🆔 Keragaman di Indonesia", "Setiap anggota keluarga di rumah bisa memiliki makanan kesukaan yang berbeda. Sikap kita adalah...", ["Saling menghormati pilihan masing-masing", "Memaksa adik menyukai makanan kita", "Marah kepada ibu"], 0, "Menghargai perbedaan kesukaan menjaga kerukunan keluarga."],
+                ["🏛️ Hak & Kewajiban", "Mendapatkan bimbingan belajar dan nilai dari guru di sekolah adalah ... siswa.", ["Hak", "Kewajiban", "Sanksi"], 0, "Siswa berhak memperoleh pengajaran dan penilaian yang adil."],
+                ["🏛️ Hak & Kewajiban", "Mengerjakan tugas pekerjaan rumah (PR) yang diberikan guru adalah ... siswa.", ["Kewajiban", "Hadiah", "Liburan"], 0, "Mengerjakan PR adalah kewajiban siswa untuk melatih pemahaman."],
+                ["🚦 Aturan Keselamatan", "Sebelum menyeberang jalan raya, kita wajib menengok ke...", ["Kanan dan kiri untuk memastikan jalan aman", "Atas langit", "Belakang saja"], 0, "Menengok kanan dan kiri memastikan tidak ada kendaraan melaju kencang."],
+                ["🗣️ Musyawarah", "Hasil keputusan musyawarah bersama di kelas harus dilaksanakan dengan...", ["Tanggung jawab dan ikhlas", "Terpaksa sambil marah", "Diabaikan"], 0, "Keputusan musyawarah mengikat dan dijalankan bersama dengan ikhlas."],
+                ["❤️ Cinta Tanah Air", "Menyanyikan lagu 'Indonesia Raya' saat upacara bendera harus dengan sikap...", ["Siap sempurna dan khidmat", "Sambil mengobrol", "Sambil duduk"], 0, "Sikap sempurna menghormati lagu kebangsaan Indonesia."],
+                ["❤️ Cinta Tanah Air", "Merawat fasilitas umum seperti taman bermain dan halte bus adalah wujud...", ["Tanggung jawab warga negara", "Merusak lingkungan", "Kemalasan"], 0, "Fasilitas umum dijaga agar dapat dipakai semua orang dengan nyaman."],
+                ["🤝 Hidup Rukun", "Jika terjadi perbedaan pendapat saat memilih permainan bersama teman, sebaiknya diselesaikan dengan...", ["Berdiskusi atau suit/undi secara adil", "Bertengkar", "Saling mengejek"], 0, "Penyelesaian secara adil mencegah pertengkaran."],
+                ["🌟 Nilai Pancasila", "Pancasila menjadi pedoman hidup bangsa Indonesia agar kehidupan masyarakat selalu...", ["Rukun, adil, dan sejahtera", "Terpecah belah", "Saling bermusuhan"], 0, "Nilai-nilai luhur Pancasila menuntun bangsa menuju kedamaian."]
+            ],
+
+            // 6. BAHASA INGGRIS SERI 2 (30 SOAL BARU)
+            inggris: [
+                ["📅 Days of the Week", "Hari 'Senin' dalam bahasa Inggris adalah...", ["Monday", "Sunday", "Friday"], 0, "Monday artinya hari Senin."],
+                ["📅 Days of the Week", "Hari 'Minggu' dalam bahasa Inggris disebut...", ["Sunday", "Saturday", "Tuesday"], 0, "Sunday artinya hari Minggu."],
+                ["📅 Days of the Week", "Setelah hari 'Monday' adalah hari...", ["Tuesday", "Friday", "Wednesday"], 0, "Urutan hari: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."],
+                ["🌦️ Weather (Cuaca)", "Cuaca cerah bersinar matahari dalam bahasa Inggris disebut...", ["Sunny", "Rainy", "Windy"], 0, "Sunny artinya cerah."],
+                ["🌦️ Weather (Cuaca)", "Saat turun hujan ('Rainy'), kita membutuhkan payung yang dalam bahasa Inggris disebut...", ["Umbrella", "Shoes", "Hat"], 0, "Umbrella artinya payung."],
+                ["🔢 Numbers 11-20", "Bilangan '11' dalam bahasa Inggris adalah...", ["Eleven", "Twelve", "Twenty"], 0, "Eleven artinya sebelas."],
+                ["🔢 Numbers 11-20", "Bilangan '12' dalam bahasa Inggris adalah...", ["Twelve", "Ten", "Two"], 0, "Twelve artinya dua belas."],
+                ["🔢 Numbers 11-20", "Bilangan '20' dalam bahasa Inggris adalah...", ["Twenty", "Twelve", "Fifteen"], 0, "Twenty artinya dua puluh."],
+                ["🎨 Colors (Warna Lanjutan)", "Warna 'Putih' dalam bahasa Inggris adalah...", ["White", "Black", "Grey"], 0, "White artinya putih."],
+                ["🎨 Colors (Warna Lanjutan)", "Warna 'Hitam' dalam bahasa Inggris adalah...", ["Black", "Brown", "Purple"], 0, "Black artinya hitam."],
+                ["🎨 Colors (Warna Lanjutan)", "Warna buah jeruk ('Orange') dalam bahasa Indonesia adalah...", ["Jingga / Oranye", "Hijau", "Biru"], 0, "Orange artinya jingga/oranye."],
+                ["🐾 Animals (Hewan Lanjutan)", "Hewan 'Anjing' dalam bahasa Inggris adalah...", ["Dog", "Cat", "Rabbit"], 0, "Dog artinya anjing."],
+                ["🐾 Animals (Hewan Lanjutan)", "Hewan 'Kelinci' bertelinga panjang dalam bahasa Inggris adalah...", ["Rabbit", "Tiger", "Snake"], 0, "Rabbit artinya kelinci."],
+                ["🐾 Animals (Hewan Lanjutan)", "Hewan 'Ayam' dalam bahasa Inggris disebut...", ["Chicken", "Duck", "Goat"], 0, "Chicken artinya ayam."],
+                ["🧸 Toys (Mainan)", "Mainan 'Bola' dalam bahasa Inggris adalah...", ["Ball", "Doll", "Kite"], 0, "Ball artinya bola."],
+                ["🧸 Toys (Mainan)", "Mainan 'Boneka' dalam bahasa Inggris adalah...", ["Doll", "Car", "Robot"], 0, "Doll artinya boneka."],
+                ["🧸 Toys (Mainan)", "Mainan 'Layang-layang' dalam bahasa Inggris disebut...", ["Kite", "Bike", "Train"], 0, "Kite artinya layang-layang."],
+                ["🍽️ Food & Drink", "Minuman 'Susu' dalam bahasa Inggris adalah...", ["Milk", "Water", "Juice"], 0, "Milk artinya susu."],
+                ["🍽️ Food & Drink", "Makanan 'Nasi' dalam bahasa Inggris adalah...", ["Rice", "Bread", "Egg"], 0, "Rice artinya nasi."],
+                ["🍽️ Food & Drink", "'Water' dalam bahasa Indonesia artinya...", ["Air", "Teh", "Kopi"], 0, "Water artinya air."],
+                ["🧍 Parts of Body (Lanjutan)", "'Ear' adalah anggota tubuh untuk mendengar yaitu...", ["Telinga", "Mata", "Mulut"], 0, "Ear artinya telinga."],
+                ["🧍 Parts of Body (Lanjutan)", "'Mouth' dalam bahasa Indonesia artinya...", ["Mulut", "Hidung", "Rambut"], 0, "Mouth artinya mulut."],
+                ["🧍 Parts of Body (Lanjutan)", "'Foot' dalam bahasa Indonesia artinya...", ["Kaki", "Tangan", "Jari"], 0, "Foot artinya kaki."],
+                ["👨‍👩‍👧 Family (Lanjutan)", "'Brother' dalam bahasa Indonesia artinya...", ["Saudara laki-laki", "Saudara perempuan", "Ibu"], 0, "Brother artinya saudara laki-laki (kakak/adik laki-laki)."],
+                ["👨‍👩‍👧 Family (Lanjutan)", "'Sister' dalam bahasa Indonesia artinya...", ["Saudara perempuan", "Ayah", "Kakek"], 0, "Sister artinya saudara perempuan (kakak/adik perempuan)."],
+                ["🏃 Action Verbs", "Kata kerja 'Read' artinya...", ["Membaca", "Menulis", "Tidur"], 0, "Read artinya membaca (contoh: Read a book)."],
+                ["🏃 Action Verbs", "Kata kerja 'Write' artinya...", ["Menulis", "Berlari", "Makan"], 0, "Write artinya menulis."],
+                ["💬 Simple Expressions", "Jika ditanya 'How are you?', jawaban 'Saya baik-baik saja' adalah...", ["I am fine, thank you", "My name is Budi", "I am seven years old"], 0, "I am fine, thank you artinya saya baik-baik saja, terima kasih."],
+                ["💬 Simple Expressions", "Kalimat 'I am seven years old' artinya...", ["Umur saya tujuh tahun", "Nama saya tujuh", "Saya punya tujuh buku"], 0, "Years old digunakan untuk menyatakan usia."],
+                ["🏫 Classroom Objects", "'Chair' dalam bahasa Indonesia artinya...", ["Kursi", "Meja", "Papan tulis"], 0, "Chair artinya kursi, sedangkan Table artinya meja."]
+            ],
+
+            // 7. BAHASA BANJAR SERI 2 (30 SOAL BARU)
+            banjar: [
+                ["🛶 Ungkapan Harian Banjar", "Jika ingin bertanya 'Mau ke mana?' dalam bahasa Banjar, kita mengucapkan...", ["Handak ka mana?", "Siapa ngaran pian?", "Bila bulik?"], 0, "'Handak ka mana?' artinya mau pergi ke mana."],
+                ["🛶 Ungkapan Harian Banjar", "Kalimat 'Siapa ngaran pian?' dalam bahasa Indonesia artinya...", ["Siapa nama Anda/kamu?", "Di mana rumahmu?", "Berapa umurmu?"], 0, "Ngaran artinya nama, pian adalah kata ganti kamu/Anda yang sopan."],
+                ["🛶 Ungkapan Harian Banjar", "Kata 'Pulang' dalam bahasa Banjar disebut...", ["Bulik", "Tulak", "Datang"], 0, "Bulik artinya pulang (contoh: bulik sakulah = pulang sekolah)."],
+                ["🛶 Ungkapan Harian Banjar", "Kata 'Cepat' dalam bahasa Banjar adalah...", ["Hancap / Lakas", "Bagamat", "Lawas"], 0, "Hancap atau lakas artinya cepat, sedangkan bagamat artinya pelan-pelan."],
+                ["🛶 Ungkapan Harian Banjar", "Jika menasihati teman agar berjalan 'Pelan-pelan', dalam bahasa Banjar disebut...", ["Bagamat", "Hancap", "Ganal"], 0, "Bagamat artinya pelan-pelan / hati-hati."],
+                ["👨‍👩‍👧 Keluarga & Kerabat Banjar", "Panggilan untuk 'Paman' dalam bahasa Banjar adalah...", ["Paman / Mamang", "Acil", "Kai"], 0, "Paman disebut paman atau mamang."],
+                ["👨‍👩‍👧 Keluarga & Kerabat Banjar", "Panggilan untuk 'Bibi / Tante' dalam bahasa Banjar adalah...", ["Acil", "Nini", "Uma"], 0, "Acil adalah panggilan akrab untuk bibi atau tante dalam bahasa Banjar."],
+                ["👨‍👩‍👧 Keluarga & Kerabat Banjar", "Sebutan untuk 'Adik' dalam bahasa Banjar adalah...", ["Ading", "Kaka", "Abah"], 0, "Ading artinya adik dalam bahasa Banjar."],
+                ["🔢 Angka dalam Bahasa Banjar", "Bilangan 'Dua' dalam bahasa Banjar adalah...", ["Dua", "Talu", "Lima"], 0, "Dua tetap disebut dua."],
+                ["🔢 Angka dalam Bahasa Banjar", "Bilangan 'Lima' dalam bahasa Banjar adalah...", ["Lima", "Anam", "Pitu"], 0, "Lima dalam bahasa Banjar adalah lima."],
+                ["🔢 Angka dalam Bahasa Banjar", "Bilangan 'Delapan' dalam bahasa Banjar adalah...", ["Salapan", "Sambilan", "Sapuluh"], 0, "Salapan artinya delapan."],
+                ["🔢 Angka dalam Bahasa Banjar", "Bilangan 'Sembilan' dalam bahasa Banjar adalah...", ["Sambilan", "Salapan", "Talu"], 0, "Sambilan artinya sembilan."],
+                ["🧍 Anggota Tubuh (Banjar)", "Anggota tubuh 'Kepala' dalam bahasa Banjar adalah...", ["Kapala", "Batis", "Parut"], 0, "Kapala artinya kepala."],
+                ["🧍 Anggota Tubuh (Banjar)", "Anggota tubuh 'Perut' dalam bahasa Banjar disebut...", ["Parut", "Talinga", "Gigi"], 0, "Parut artinya perut."],
+                ["🧍 Anggota Tubuh (Banjar)", "Anggota tubuh 'Mulut' dalam bahasa Banjar disebut...", ["Muntung", "Hidung", "Mata"], 0, "Muntung artinya mulut."],
+                ["🌿 Alam & Benda Sekitar Banjar", "Kata 'Air' dalam bahasa Banjar disebut...", ["Banyu", "Api", "Tanah"], 0, "Banyu artinya air (contoh: banyu putih = air putih)."],
+                ["🌿 Alam & Benda Sekitar Banjar", "Kata 'Rumah' dalam bahasa Banjar tetap disebut...", ["Rumah", "Pasar", "Jukung"], 0, "Rumah dalam bahasa Banjar adalah rumah."],
+                ["🌿 Alam & Benda Sekitar Banjar", "Kata 'Sungai' dalam bahasa Banjar disebut...", ["Sungai / Batang banyu", "Gunung", "Hutan"], 0, "Kalimantan Selatan dijuluki daerah seribu sungai."],
+                ["🌿 Alam & Benda Sekitar Banjar", "Kata 'Hujan' dalam bahasa Banjar adalah...", ["Hujan", "Panas", "Angin"], 0, "Hujan artinya hujan."],
+                ["🍌 Buah & Makanan Banjar", "Buah 'Pisang' dalam bahasa Banjar adalah...", ["Pisang", "Nyiur", "Limau"], 0, "Pisang tetap disebut pisang."],
+                ["🍌 Buah & Makanan Banjar", "Buah 'Kelapa' dalam bahasa Banjar disebut...", ["Nyiur", "Limau", "Hampalam"], 0, "Nyiur artinya kelapa."],
+                ["🍌 Buah & Makanan Banjar", "Buah 'Jeruk' dalam bahasa Banjar disebut...", ["Limau", "Nyiur", "Kasturi"], 0, "Limau artinya jeruk (seperti limau kuit)."],
+                ["🍌 Buah & Makanan Banjar", "Buah mangga kecil harum khas Kalimantan Selatan disebut buah...", ["Kasturi", "Durian", "Rambutan"], 0, "Kasturi adalah buah endemik khas Kalimantan Selatan."],
+                ["🌈 Kata Sifat Bahasa Banjar", "Lawan kata dari 'Ganal' (besar) dalam bahasa Banjar adalah...", ["Halus", "Panjang", "Tinggi"], 0, "Ganal artinya besar, sedangkan halus artinya kecil."],
+                ["🌈 Kata Sifat Bahasa Banjar", "Kata 'Cantik / Bagus' dalam bahasa Banjar disebut...", ["Bungas / Rancak", "Rigat", "Lawas"], 0, "Bungas artinya cantik/tampan."],
+                ["🌈 Kata Sifat Bahasa Banjar", "Kata 'Dingin' dalam bahasa Banjar adalah...", ["Dingin", "Panas", "Masin"], 0, "Dingin artinya dingin."],
+                ["🌈 Kata Sifat Bahasa Banjar", "Rasa 'Manis' dalam bahasa Banjar adalah...", ["Manis", "Pahit", "Masam"], 0, "Manis artinya manis."],
+                ["🛶 Budaya Banua Banjar", "Kain tradisional khas masyarakat Banjar yang dibuat dengan teknik jelujur dan celup warna adalah kain...", ["Sasirangan", "Batik Solo", "Ulos"], 0, "Kain Sasirangan adalah kain adat kebanggaan Kalimantan Selatan."],
+                ["🛶 Budaya Banua Banjar", "Rumah adat tradisional khas suku Banjar dengan atap menjulang tinggi adalah Rumah...", ["Bubungan Tinggi", "Gadang", "Honai"], 0, "Rumah Bubungan Tinggi adalah rumah adat ikonik Kalimantan Selatan."],
+                ["🛶 Budaya Banua Banjar", "Pertunjukan seni bertutur/bercerita tradisional Banjar sambil memukul terbang disebut...", ["Madihin", "Wayang kulit", "Reog"], 0, "Madihin adalah seni sastra lisan khas Banjar yang jenaka dan penuh nasihat."]
+            ],
+
+            // 8. SENI RUPA SERI 2 (30 SOAL BARU)
+            senirupa: [
+                ["✏️ Garis & Pola", "Garis yang berdiri lurus dari atas ke bawah disebut garis...", ["Tegak (vertikal)", "Mendatar (horizontal)", "Lengkung"], 0, "Garis tegak lurus dari atas ke bawah disebut garis vertikal."],
+                ["✏️ Garis & Pola", "Garis yang tidur lurus dari kiri ke kanan disebut garis...", ["Mendatar (horizontal)", "Tegak", "Miring"], 0, "Garis mendatar lurus dari kiri ke kanan disebut garis horizontal."],
+                ["✏️ Garis & Pola", "Susunan bentuk atau warna yang diulang secara teratur disebut...", ["Pola", "Coretan", "Bayangan"], 0, "Pola terbentuk dari pengulangan unsur rupa secara teratur."],
+                ["🔷 Bentuk Geometris & Organis", "Bentuk lingkaran, segitiga, dan persegi termasuk kelompok bentuk...", ["Geometris (beraturan)", "Organis", "Acak"], 0, "Bentuk geometris memiliki ukuran dan sudut yang teratur."],
+                ["🔷 Bentuk Geometris & Organis", "Bentuk awan, daun, dan batu sungai yang melengkung alami termasuk bentuk...", ["Organis (alami)", "Geometris", "Kubus"], 0, "Bentuk organis menyerupai benda-benda di alam."],
+                ["🎨 Warna Hangat & Sejuk", "Warna merah, kuning, dan oranye memberikan kesan suasana yang...", ["Hangat dan ceria", "Dingin dan gelap", "Sedih"], 0, "Warna matahari dan api disebut warna hangat."],
+                ["🎨 Warna Hangat & Sejuk", "Warna biru dan hijau seperti air laut dan pepohonan memberikan kesan...", ["Sejuk dan tenang", "Panas terik", "Bising"], 0, "Warna biru dan hijau disebut warna sejuk."],
+                ["🎨 Warna Netral", "Warna hitam dan putih dalam seni rupa sering disebut warna...", ["Netral", "Primer", "Pelangi"], 0, "Hitam dan putih dapat dipadukan dengan semua warna."],
+                ["🖍️ Teknik Mewarnai", "Teknik mewarnai dengan menggoreskan pensil warna secara halus dan rata disebut...", ["Arsir / blok", "Memotong", "Melipat"], 0, "Mengarsir meratakan warna di dalam bidang gambar."],
+                ["🖍️ Teknik Mewarnai", "Melukis langsung menggunakan ujung jari tangan yang dicelupkan ke cat air aman disebut...", ["Finger painting (lukis jari)", "Kolase", "Origami"], 0, "Finger painting melatih kreativitas dan motorik jari anak."],
+                ["✂️ Mozaik & Montase", "Menempelkan kepingan-kepingan kecil bahan sejenis seperti potongan keramik atau kertas pada gambar disebut...", ["Mozaik", "Sketsa", "Patung"], 0, "Mozaik menggunakan kepingan kecil yang disusun rapat."],
+                ["✂️ Mozaik & Montase", "Menggunting gambar dari majalah bekas lalu menempelkannya menjadi cerita baru disebut...", ["Montase", "Menganyam", "Mencetak"], 0, "Montase menggabungkan berbagai potongan gambar jadi."],
+                ["🖐️ Tekstur Semu & Nyata", "Bulu kucing yang lembut jika diusap memiliki tekstur permukaan yang...", ["Halus dan lembut", "Kasar dan tajam", "Keras seperti batu"], 0, "Bulu kucing memiliki tekstur halus."],
+                ["🖐️ Tekstur Semu & Nyata", "Kulit batang pohon jati dan permukaan jalan beraspal memiliki tekstur...", ["Kasar", "Licin", "Halus seperti kaca"], 0, "Kulit pohon dan aspal terasa kasar saat diraba."],
+                ["🏺 Karya 3 Dimensi", "Membuat bentuk buah atau hewan dari tanah liat dan plastisin menggunakan teknik...", ["Membentuk / memijit", "Menggunting", "Menyablon"], 0, "Bahan lunak dibentuk dengan cara dipijit dan ditekan jari."],
+                ["🏺 Karya 3 Dimensi", "Celengan ayam dari tanah liat termasuk karya seni rupa yang memiliki fungsi...", ["Pakai (benda guna)", "Hiasan dinding saja", "Mainan air"], 0, "Celengan dapat dipakai untuk menyimpan uang tabungan."],
+                ["🖌️ Merawat Alat Lukis", "Setelah selesai memakai kuas cat air, kuas harus segera dicuci dengan air bersih agar...", ["Bulu kuas tidak mengeras dan rusak", "Kuas berubah warna", "Cat mengering di kuas"], 0, "Mencuci kuas menjaga bulu kuas tetap lembut dan awet."],
+                ["🖌️ Merawat Alat Lukis", "Wadah datar berlekuk tempat mencampur cat air sebelum dilukiskan disebut...", ["Palet", "Gelas", "Piring makan"], 0, "Palet digunakan untuk menaruh dan mencampur warna cat."],
+                ["✏️ Menggambar Ekspresi", "Menggambar sesuai dengan imajinasi dan perasaan kita sendiri disebut gambar...", ["Ekspresi", "Ukuran", "Peta"], 0, "Gambar ekspresi menuangkan ide dan perasaan pelukis."],
+                ["✏️ Menggambar Ekspresi", "Saat menggambar wajah manusia, bagian yang digambar di atas mata adalah...", ["Alis dan dahi", "Dagu", "Leher"], 0, "Alis terletak tepat di atas kedua mata."],
+                ["🌈 Komposisi Warna", "Agar gambar terlihat menarik dan jelas, warna objek utama sebaiknya berbeda dengan warna...", ["Latar belakang (background)", "Garis tepi saja", "Kertas kosong"], 0, "Perbedaan warna membuat objek utama terlihat menonjol."],
+                ["📦 Kerajinan Bahan Bekas", "Kardus bekas susu atau sepatu dapat dimanfaatkan untuk membuat kerajinan...", ["Rumah-rumahan atau kotak pensil", "Makanan", "Minuman"], 0, "Kardus bekas mudah dipotong dan ditempel menjadi prakarya."],
+                ["🍃 Cetakan Bahan Alam", "Potongan pelepah pisang atau buah belimbing yang dicelup cat dapat digunakan untuk...", ["Mencetak motif bunga/bintang", "Menghapus pensil", "Mengukur panjang"], 0, "Penampang belimbing menghasilkan cetakan berbentuk bintang."],
+                ["🖼️ Pajangan Karya", "Gambar yang sudah selesai dibuat dapat dipajang di dinding kelas menggunakan...", ["Bingkai atau papan pajangan", "Lantai kelas", "Tempat sampah"], 0, "Memajang karya di kelas menumbuhkan rasa percaya diri siswa."],
+                ["✏️ Pensil & Penghapus", "Untuk membuat garis tipis saat memulai menggambar, kita menekan pensil dengan...", ["Ringan / pelan", "Sangat keras hingga kertas sobek", "Terbalik"], 0, "Tekanan ringan menghasilkan garis sketsa yang mudah dihapus."],
+                ["🎨 Gradasi Warna", "Perpaduan dua warna yang berubah perlahan dari tua ke muda disebut...", ["Gradasi warna", "Garis putus", "Titik sudut"], 0, "Gradasi membuat pewarnaan tampak lebih hidup."],
+                ["✂️ Keselamatan Berkarya", "Saat meraut pensil warna menggunakan rautan, sampah serutan pensil dibuang ke...", ["Tempat sampah", "Lantai kelas", "Laci teman"], 0, "Menjaga kebersihan meja belajar saat berkarya sangat penting."],
+                ["🎭 Topeng Karakter", "Topeng dengan mulut tersenyum lebar dan mata berbinar menggambarkan ekspresi...", ["Gembira / senang", "Sedih menangis", "Marah besar"], 0, "Senyum lebar menunjukkan perasaan gembira."],
+                ["🧵 Anyaman Kertas", "Untuk membuat anyaman dari kertas berwarna, kita membutuhkan dua lembar kertas yang warnanya...", ["Berbeda agar motif terlihat jelas", "Sama persis", "Transparan"], 0, "Warna berbeda membuat pola anyaman tampak indah."],
+                ["👏 Sikap Seniman Cilik", "Dalam berkarya seni rupa, setiap anak bebas berkreasi dan tidak boleh...", ["Mengejek hasil gambar teman", "Mencoba warna baru", "Bekerja dengan rapi"], 0, "Setiap karya anak memiliki keunikan yang patut dihargai."]
+            ],
+
+            // 9. SENI MUSIK SERI 2 (30 SOAL BARU)
+            senimusik: [
+                ["🔊 Bunyi Alam & Buatan", "Suara gemericik air sungai dan kicau burung di pagi hari termasuk bunyi...", ["Alam", "Buatan", "Mesin"], 0, "Suara air sungai dan burung berasal dari alam."],
+                ["🔊 Bunyi Alam & Buatan", "Suara peluit wasit dan ketukan pintu rumah termasuk bunyi...", ["Buatan", "Alam", "Hewan"], 0, "Peluit dan ketukan pintu adalah bunyi buatan manusia."],
+                ["🐾 Suara Hewan", "Hewan kucing ketika lapar mengeluarkan bunyi...", ["Meong", "Kukuruyuk", "Mooo"], 0, "Suara khas kucing adalah mengeong."],
+                ["🐾 Suara Hewan", "Hewan kambing mengeluarkan bunyi...", ["Mbek", "Guk-guk", "Cuit-cuit"], 0, "Suara hewan kambing adalah mengembik ('mbek')."],
+                ["👏 Musik Tubuh (Body Percussion)", "Menjentikkan ibu jari dan jari tengah menghasilkan bunyi...", ["Petik jari", "Tepuk paha", "Hentak kaki"], 0, "Petik jari menghasilkan bunyi klik yang ringan."],
+                ["👏 Musik Tubuh (Body Percussion)", "Menepuk kedua paha secara bergantian dapat digunakan untuk mengiringi...", ["Ketukan lagu", "Gambar pemandangan", "Tulisan tangan"], 0, "Tepukan tubuh (body percussion) menjadi pengiring irama sederhana."],
+                ["⏱️ Tempo Lagu", "Lagu 'Nina Bobo' yang dinyanyikan untuk menidurkan adik memiliki tempo...", ["Lambat", "Sangat cepat", "Tergesa-gesa"], 0, "Lagu pengantar tidur dinyanyikan dengan tempo lambat dan lembut."],
+                ["⏱️ Tempo Lagu", "Lagu 'Potong Bebek Angsa' dinyanyikan dengan suasana gembira dan tempo...", ["Cepat / sedang", "Sangat lambat", "Sedih"], 0, "Potong Bebek Angsa adalah lagu ceria bertempo cepat."],
+                ["🔊 Kuat & Lemah Bunyi", "Suara bisikan teman di sebelah telinga termasuk bunyi yang...", ["Lemah / pelan", "Sangat keras", "Memekakkan telinga"], 0, "Bisikan menghasilkan getaran kecil sehingga bunyinya lemah."],
+                ["🔊 Kuat & Lemah Bunyi", "Suara petir menggelegar saat hujan deras termasuk bunyi yang...", ["Keras / kuat", "Lemah", "Halus"], 0, "Petir menghasilkan bunyi yang sangat keras."],
+                ["🎵 Lagu Anak-Anak", "Dalam lagu 'Lihat Kebunku', bunga yang ada di kebun berwarna...", ["Putih dan merah", "Hitam dan abu-abu", "Biru dan ungu"], 0, "Lirik lagu: 'Lihat kebunku penuh dengan bunga, ada yang putih dan ada yang merah'."],
+                ["🎵 Lagu Anak-Anak", "Dalam lagu 'Naik-Naik ke Puncak Gunung', di kiri dan kanan banyak pohon...", ["Cemara", "Kelapa", "Pisang"], 0, "Lirik lagu: 'Kiri kanan kulihat saja banyak pohon cemara'."],
+                ["🎵 Lagu Anak-Anak", "Lagu 'Cicak-Cicak di Dinding' menceritakan makanan yang ditangkap cicak yaitu...", ["Nyamuk", "Semut", "Kupu-kupu"], 0, "Lirik lagu: 'Datang seekor nyamuk, hap! Lalu ditangkap'."],
+                ["🎵 Lagu Anak-Anak", "Lagu 'Satu-Satu Aku Sayang Ibu' mengajarkan kita untuk menyayangi...", ["Ibu, ayah, adik, dan kakak", "Mainan saja", "Diri sendiri saja"], 0, "Lagu tersebut mengajarkan kasih sayang dalam keluarga."],
+                ["🎵 Lagu Wajib Nasional", "Lagu 'Berkibarlah Benderaku' diciptakan oleh...", ["Ibu Sud", "W.R. Supratman", "C. Simanjuntak"], 0, "Berkibarlah Benderaku adalah lagu wajib ciptaan Ibu Sud."],
+                ["🎵 Lagu Wajib Nasional", "Lagu 'Satu Nusa Satu Bangsa' mengajarkan kita tentang...", ["Persatuan bangsa Indonesia", "Cara berhitung", "Nama-nama hewan"], 0, "Satu Nusa Satu Bangsa menumbuhkan rasa cinta tanah air."],
+                ["🎸 Alat Musik Ritmis & Melodis", "Alat musik yang tidak memiliki nada tinggi-rendah dan hanya mengatur irama disebut alat musik...", ["Ritmis", "Melodis", "Harmonis"], 0, "Contoh alat musik ritmis adalah drum, tamborin, dan marakas."],
+                ["🎸 Alat Musik Ritmis & Melodis", "Alat musik yang dapat memainkan nada Do, Re, Mi seperti pianika dan rekorder disebut alat musik...", ["Melodis", "Ritmis", "Perkusi"], 0, "Alat musik melodis menghasilkan nada-nada lagu."],
+                ["🎸 Alat Musik Ritmis & Melodis", "Alat musik Tamborin yang memiliki kepingan logam di pinggirnya dibunyikan dengan cara...", ["Digoyang atau ditepuk", "Ditiup", "Digesek"], 0, "Tamborin berbunyi gemerincing saat digoyang atau ditepuk."],
+                ["🎸 Alat Musik Ritmis & Melodis", "Alat musik Piano dimainkan dengan cara...", ["Menekan tuts dengan jari", "Meniup lubangnya", "Memetik senarnya"], 0, "Tuts piano ditekan menggunakan jari-jari tangan."],
+                ["🎼 Tangga Nada", "Setelah nada 'Do — Re — Mi — Fa', nada berikutnya adalah...", ["Sol", "La", "Si"], 0, "Urutan tangga nada: Do, Re, Mi, Fa, Sol, La, Si, Do."],
+                ["🎼 Tangga Nada", "Angka '1' dalam notasi angka lagu dibaca...", ["Do", "Re", "Mi"], 0, "Notasi angka: 1=Do, 2=Re, 3=Mi, 4=Fa, 5=Sol, 6=La, 7=Si."],
+                ["🎤 Teknik Bernyanyi", "Sebelum bernyanyi, kita sebaiknya melakukan latihan pernapasan agar suara terdengar...", ["Jelas dan tidak terputus-putus", "Serak", "Pelan sekali"], 0, "Pernapasan yang baik mendukung kejelasan suara saat bernyanyi."],
+                ["🎤 Teknik Bernyanyi", "Ekspresi wajah saat menyanyikan lagu anak yang gembira harus tampak...", ["Ceria dan tersenyum", "Cemberut", "Menangis"], 0, "Mimik wajah menyesuaikan isi dan suasana lagu."],
+                ["🫙 Kreasi Bunyi", "Dua buah sendok makan logam yang diketukkan perlahan akan menghasilkan bunyi...", ["Ting-ting yang nyaring", "Tidak berbunyi", "Suara angin"], 0, "Logam yang beradu menghasilkan bunyi nyaring."],
+                ["🫙 Kreasi Bunyi", "Galon air kosong yang ditepuk bagian bawahnya dapat dijadikan pengganti alat musik...", ["Kendang / drum", "Seruling", "Biola"], 0, "Galon kosong menghasilkan bunyi bass seperti kendang."],
+                ["🎶 Birama Lagu", "Lagu yang memiliki hitungan 1 - 2 - 3 - 4 secara berulang memiliki birama...", ["4/4", "2/4", "3/4"], 0, "Birama 4/4 memiliki 4 ketukan dalam setiap ruas birama."],
+                ["🎶 Birama Lagu", "Tanda diam dalam musik berarti penyanyi harus...", ["Berhenti bernyanyi sejenak sesuai ketukan", "Berteriak keras", "Mempercepat lagu"], 0, "Tanda diam memberi jeda sejenak dalam lagu."],
+                ["👂 Apresiasi Musik", "Menikmati lagu-lagu anak Indonesia membantu kita belajar banyak...", ["Kosakata dan pesan kebaikan", "Cara bertengkar", "Kemalasan"], 0, "Lagu anak mengandung lirik mendidik dan ceria."],
+                ["👏 Konser Kelas", "Saat teman tampil bernyanyi di depan kelas, kita mendengarkan dengan...", ["Tenang dan penuh perhatian", "Berbicara keras", "Keluar masuk kelas"], 0, "Menyimak penampilan teman menunjukkan sikap santun."]
+            ],
+
+            // 10. PJOK SERI 2 (30 SOAL BARU)
+            pjok: [
+                ["🏃 Gerak Lokomotor", "Gerakan melompat-lompat melewati rintangan kardus kecil melatih kekuatan otot...", ["Kaki / tungkai", "Leher", "Telinga"], 0, "Melompat menggunakan kekuatan tolakan otot kaki."],
+                ["🏃 Gerak Lokomotor", "Berjalan menyamping ke kanan dan ke kiri termasuk gerak...", ["Lokomotor", "Non-lokomotor", "Diam"], 0, "Karena posisi tubuh berpindah tempat, berjalan menyamping adalah gerak lokomotor."],
+                ["🏃 Gerak Lokomotor", "Gerakan berlari zig-zag (berkelok-kelok) melewati kerucut melatih...", ["Kelincahan", "Rasa kantuk", "Kekuatan gigi"], 0, "Berlari zig-zag melatih kelincahan mengubah arah gerak."],
+                ["🏃 Gerak Lokomotor", "Gerakan menirukan burung terbang sambil berlari kecil menggerakkan kedua...", ["Lengan terentang naik turun", "Lutut ke atas", "Kepala ke bawah"], 0, "Kedua lengan direntangkan menyerupai sayap burung."],
+                ["🤸 Gerak Non-Lokomotor", "Gerakan meliukkan badan ke kanan dan ke kiri di tempat melatih kelenturan...", ["Pinggang", "Jari kaki", "Hidung"], 0, "Meliukkan badan melenturkan otot-otot pinggang."],
+                ["🤸 Gerak Non-Lokomotor", "Gerakan menekuk lutut setengah jongkok lalu berdiri kembali melatih kekuatan...", ["Otot paha dan lutut", "Otot leher", "Jari tangan"], 0, "Menekuk lutut menguatkan otot tungkai dan paha."],
+                ["🤸 Gerak Non-Lokomotor", "Berjalan di atas garis lurus dengan kedua tangan direntangkan melatih...", ["Keseimbangan tubuh", "Kecepatan melempar", "Suara nyaring"], 0, "Merentangkan tangan membantu menjaga keseimbangan saat berjalan di garis lurus."],
+                ["🤸 Gerak Non-Lokomotor", "Gerakan mengayun kedua lengan ke depan dan ke belakang dilakukan tanpa...", ["Berpindah tempat", "Menggerakkan tangan", "Bernapas"], 0, "Mengayun lengan di tempat adalah gerak non-lokomotor."],
+                ["⚽ Gerak Manipulatif", "Gerakan menggelindingkan bola di atas lantai menuju sasaran dilakukan dengan...", ["Dorongan tangan dari bawah", "Sundulan kepala", "Lompatan"], 0, "Menggelindingkan bola dilakukan dengan mendorong bola menyusuri lantai."],
+                ["⚽ Gerak Manipulatif", "Saat melempar bola lambung ke atas, arah pandangan mata mengikuti...", ["Gerakan bola", "Lantai di bawah", "Teman di belakang"], 0, "Mata mengikuti arah bola agar siap menangkap kembali."],
+                ["⚽ Gerak Manipulatif", "Menangkap bola besar menggunakan kedua...", ["Telapak tangan dan jari terbuka", "Siku", "Punggung"], 0, "Kedua tangan terbuka membentuk mangkuk agar bola tidak terlepas."],
+                ["⚽ Gerak Manipulatif", "Menghentikan bola yang menggelinding di lapangan sepak bola dilakukan menggunakan...", ["Telapak kaki atau kaki bagian dalam", "Tangan", "Kepala"], 0, "Dalam sepak bola, pemain lapangan mengontrol bola dengan kaki."],
+                ["🪑 Sikap Tubuh & Kebugaran", "Membawa tas ransel sekolah yang baik agar bahu seimbang adalah memakainya di...", ["Kedua bahu (punggung)", "Satu bahu saja setiap hari", "Atas kepala"], 0, "Memakai ransel di kedua bahu menjaga tulang punggung tetap lurus."],
+                ["🪑 Sikap Tubuh & Kebugaran", "Berolahraga secara teratur di pagi hari membuat tubuh menjadi...", ["Sehat, bugar, dan kuat", "Lemas dan sakit", "Malas bergerak"], 0, "Olahraga teratur meningkatkan kebugaran dan daya tahan tubuh."],
+                ["🪑 Sikap Tubuh & Kebugaran", "Sinar matahari pagi sangat baik bagi kesehatan tulang karena membantu pembentukan vitamin...", ["D", "C", "A"], 0, "Sinar matahari pagi membantu tubuh menghasilkan vitamin D."],
+                ["🧼 Kebersihan & Kesehatan", "Anggota tubuh yang digunakan untuk melihat harus dijaga dengan cara...", ["Tidak membaca sambil tiduran atau di tempat gelap", "Menonton layar sangat dekat", "Mengucek mata dengan tangan kotor"], 0, "Membaca di tempat terang dengan jarak cukup menjaga kesehatan mata."],
+                ["🧼 Kebersihan & Kesehatan", "Membersihkan daun telinga bagian luar dilakukan dengan lembut menggunakan...", ["Handuk bersih atau kapas basah", "Benda tajam", "Pensil"], 0, "Dilarang memasukkan benda keras atau tajam ke dalam lubang telinga."],
+                ["🧼 Kebersihan & Kesehatan", "Mencuci rambut menggunakan sampo secara teratur menjaga kebersihan...", ["Rambut dan kulit kepala", "Kuku kaki", "Gigi"], 0, "Sampo membersihkan kotoran dan keringat pada rambut."],
+                ["🧼 Kebersihan & Kesehatan", "Pakaian yang kita kenakan setiap hari harus selalu...", ["Bersih, kering, dan rapi", "Basah dan kotor", "Sobek"], 0, "Pakaian bersih melindungi kulit dari kuman penyakit."],
+                ["🧼 Kebersihan & Kesehatan", "Setelah bermain di lapangan tanah atau pasir, kita harus segera mencuci...", ["Tangan dan kaki dengan sabun", "Wajah saja tanpa sabun", "Tidak perlu mencuci"], 0, "Mencuci tangan dan kaki menghilangkan kuman dan debu lapangan."],
+                ["🥗 Gizi & Air Putih", "Agar tubuh tidak kekurangan cairan saat berolahraga, kita harus cukup minum...", ["Air putih bersih", "Minuman bersoda manis", "Es sirup terus-menerus"], 0, "Air putih adalah minuman paling sehat untuk mengganti cairan tubuh."],
+                ["🥗 Gizi & Air Putih", "Sayuran hijau seperti bayam dan wortel banyak mengandung...", ["Vitamin dan serat", "Gula buatan", "Lemak jahat"], 0, "Sayuran kaya vitamin dan serat yang baik untuk pencernaan."],
+                ["🥗 Gizi & Air Putih", "Sarapan pagi sebelum berangkat ke sekolah berguna untuk memberi...", ["Tenaga untuk belajar dan beraktivitas", "Rasa mengantuk", "Sakit perut"], 0, "Sarapan memberi energi agar anak semangat belajar di sekolah."],
+                ["🏊 Pengenalan Aktivitas Air", "Sebelum masuk ke dalam kolam renang, kita wajib melakukan...", ["Pemanasan dan membasahi tubuh", "Langsung melompat ke kolam dalam", "Makan kenyang sekali"], 0, "Pemanasan mencegah kram otot saat berada di dalam air."],
+                ["🏊 Pengenalan Aktivitas Air", "Bagi anak kelas 1 SD yang baru belajar berenang, sebaiknya berlatih di kolam yang...", ["Dangkal dengan pengawasan orang dewasa", "Sangat dalam sendirian", "Arusnya deras"], 0, "Keselamatan di air wajib didampingi orang dewasa di kolam dangkal."],
+                ["🤸‍♂️ Senam Lantai Dasar", "Sikap pesawat terbang dengan berdiri satu kaki dan badan membungkuk ke depan melatih...", ["Keseimbangan dan konsentrasi", "Kecepatan lari", "Kekuatan lemparan"], 0, "Sikap pesawat terbang melatih keseimbangan statis."],
+                ["🤸‍♂️ Senam Lantai Dasar", "Saat melakukan senam lantai seperti berguling, kita menggunakan alas empuk yang disebut...", ["Matras", "Kertas koran", "Lantai keramik keras"], 0, "Matras melindungi tubuh dari benturan lantai saat senam."],
+                ["🚦 Keselamatan Bermain", "Bermain layang-layang yang aman dilakukan di...", ["Lapangan terbuka yang luas", "Tengah jalan raya", "Dekat tiang listrik"], 0, "Lapangan luas bebas dari bahaya kendaraan dan kabel listrik."],
+                ["🚦 Keselamatan Bermain", "Jika merasa pusing atau lelah saat berolahraga di sekolah, sebaiknya kita...", ["Segera beristirahat di tempat teduh dan melapor ke guru", "Terus memaksakan berlari", "Diam menyembunyikannya"], 0, "Melapor kepada guru mencegah kondisi tubuh semakin memburuk."],
+                ["🤝 Sportivitas Olahraga", "Dalam permainan beregu seperti lomba lari estafet atau tarik tambang, kunci kemenangan adalah...", ["Kekompakan dan kerja sama tim", "Bermain curang", "Saling menyalahkan"], 0, "Kerja sama dan sportivitas adalah nilai utama dalam olahraga."]
+            ],
+
+            // 11. BAHASA INDONESIA SERI 2 (30 SOAL BARU)
+            indonesia: [
+                ["🔤 Huruf Kapital & Abjad", "Huruf kapital yang tepat untuk melengkapi urutan A — B — C — ... — E adalah...", ["D", "F", "G"], 0, "Urutan abjad setelah A, B, C adalah D."],
+                ["🔤 Huruf Kapital & Abjad", "Penulisan nama orang yang benar menggunakan huruf kapital di awal adalah...", ["dini", "Dini", "dInI"], 1, "Huruf pertama pada nama orang ditulis menggunakan huruf kapital (Dini)."],
+                ["🔤 Huruf Kapital & Abjad", "Huruf terakhir pada kata 'jerapah' adalah huruf...", ["j", "a", "h"], 2, "Kata j-e-r-a-p-a-h diakhiri oleh huruf 'h'."],
+                ["🔤 Huruf Kapital & Abjad", "Huruf vokal (huruf hidup) yang ada pada kata 'jeruk' adalah...", ["e dan u", "j dan r", "r dan k"], 0, "Pada kata 'jeruk', huruf vokalnya adalah 'e' dan 'u'."],
+                ["✏️ Sikap Menulis", "Saat menulis di buku tulis, pensil dipegang menggunakan...", ["Jari tangan kanan dengan nyaman", "Kelima jari digenggam erat", "Kedua tangan bersamaan"], 0, "Memegang pensil dengan tiga jari membuat tulisan rapi."],
+                ["✏️ Sikap Menulis", "Saat menulis di meja belajar, posisi punggung kita sebaiknya...", ["Tegak lurus", "Membungkuk ke meja", "Miring ke samping"], 0, "Duduk dengan punggung tegak menjaga kesehatan tulang belakang."],
+                ["🧩 Merangkai Suku Kata", "Suku kata 'ma' dan 'ta' jika digabungkan membentuk kata...", ["mata", "meja", "madu"], 0, "Suku kata ma + ta dibaca 'mata'."],
+                ["🧩 Merangkai Suku Kata", "Kata 'gajah' diawali oleh suku kata...", ["ga-", "gi-", "gu-"], 0, "Kata 'gajah' diawali oleh suku kata 'ga-'."],
+                ["🧩 Merangkai Suku Kata", "Suku kata yang tepat untuk melengkapi nama buah berwarna kuning '... - sang' adalah...", ["pa", "pi", "pu"], 1, "Jika dilengkapi suku kata 'pi', kata tersebut menjadi 'pisang'."],
+                ["🧩 Merangkai Suku Kata", "Pemenggalan suku kata yang benar untuk kata 'sepatu' adalah...", ["sep - atu", "se - pa - tu", "sepa - tu"], 1, "Kata 'sepatu' terdiri dari tiga suku kata: se - pa - tu."],
+                ["🧩 Merangkai Suku Kata", "Bagian dalam mulut untuk mengunyah makanan yang diawali suku kata 'gi-' adalah...", ["gigi", "gula", "jari"], 0, "Kata 'gigi' diawali oleh suku kata 'gi-'."],
+                ["🧩 Merangkai Suku Kata", "Hewan ternak penghasil susu yang diawali suku kata 'sa-' adalah...", ["sapi", "rusa", "singa"], 0, "Kata 'sapi' diawali suku kata 'sa-'."],
+                ["🧩 Merangkai Suku Kata", "Benda di kelas tempat meletakkan buku yang diawali suku kata 'me-' adalah...", ["meja", "kursi", "papan"], 0, "Kata 'meja' diawali oleh suku kata 'me-'."],
+                ["🏫 Kosakata Tempat & Rambu", "Ruangan di sekolah tempat siswa meminjam dan membaca buku disebut...", ["Kantin", "Perpustakaan", "Lapangan"], 1, "Perpustakaan adalah tempat menyimpan dan membaca buku."],
+                ["🏫 Kosakata Tempat & Rambu", "Saat lampu lalu lintas menyala warna merah, semua kendaraan harus...", ["Berhenti", "Berjalan cepat", "Membunyikan klakson"], 0, "Lampu merah berarti berhenti."],
+                ["🏫 Kosakata Tempat & Rambu", "Tempat penyeberangan jalan bergaris hitam putih disebut...", ["Zebra cross", "Trotoar", "Halte bus"], 0, "Zebra cross adalah jalur penyeberangan pejalan kaki."],
+                ["🔄 Lawan Kata Sederhana", "Gajah bertubuh besar, sedangkan semut bertubuh...", ["Tinggi", "Kecil", "Panjang"], 1, "Lawan kata dari 'besar' adalah 'kecil'."],
+                ["🔄 Lawan Kata Sederhana", "Pada siang hari langit tampak terang, sedangkan pada malam hari tampak...", ["Gelap", "Panas", "Cerah"], 0, "Lawan kata dari 'terang' adalah 'gelap'."],
+                ["🔄 Lawan Kata Sederhana", "Es batu terasa dingin, sedangkan air mendidih terasa...", ["Sejuk", "Panas", "Manis"], 1, "Lawan kata dari 'dingin' adalah 'panas'."],
+                ["💬 Kalimat Ajakan & Santun", "Kata yang biasa digunakan di awal kalimat ajakan kepada teman adalah...", ["Ayo atau Mari", "Jangan", "Apakah"], 0, "Kalimat ajakan diawali kata 'Ayo' atau 'Mari'."],
+                ["💬 Kalimat Ajakan & Santun", "Manakah di bawah ini yang termasuk kalimat ajakan menjaga lingkungan?", ["Mari kita menanam pohon di halaman!", "Siapa yang menanam pohon ini?", "Pohon di halaman sangat tinggi."], 0, "'Mari kita menanam pohon di halaman!' adalah kalimat ajakan."],
+                ["💬 Kalimat Ajakan & Santun", "Jika ingin izin ke kamar mandi saat pelajaran berlangsung, kita berkata kepada guru...", ["Permisi Bu, izin ke kamar mandi", "Saya mau keluar sekarang", "Terima kasih Bu Guru"], 0, "Meminta izin dengan sopan diawali kata 'Permisi'."],
+                ["💬 Kalimat Ajakan & Santun", "Temanmu menang lomba menggambar. Ungkapan pujian yang tepat adalah...", ["Gambarmu bagus sekali, selamat ya!", "Gambar itu biasa saja", "Tolong gambarkan untukku"], 0, "Kalimat pujian diucapkan dengan tulus untuk menghargai teman."],
+                ["💬 Kalimat Ajakan & Santun", "Sebelum pergi tidur pada malam hari, kita mengucapkan kepada orang tua...", ["Selamat pagi, Ayah Bunda", "Selamat malam, Ayah Bunda", "Selamat siang, Ayah Bunda"], 1, "Sapaan sebelum tidur di waktu malam adalah 'Selamat malam'."],
+                ["✍️ Menyusun Kalimat & Tanda Baca", "Susunan kata 'buku — membaca — Ibu' menjadi kalimat yang benar adalah...", ["Ibu membaca buku.", "Buku membaca ibu.", "Membaca buku ibu."], 0, "Susunan kalimat yang tepat adalah Ibu membaca buku."],
+                ["✍️ Menyusun Kalimat & Tanda Baca", "Tanda baca yang tepat di akhir kalimat 'Di mana rumahmu ...' adalah...", ["Tanda tanya ( ? )", "Tanda titik ( . )", "Tanda koma ( , )"], 0, "Kalimat tanya diakhiri tanda tanya (?)."],
+                ["✍️ Menyusun Kalimat & Tanda Baca", "Kalimat perintah 'Tutup pintu itu dengan pelan!' diakhiri dengan tanda...", ["Tanda seru ( ! )", "Tanda tanya ( ? )", "Tanda koma ( , )"], 0, "Kalimat perintah diakhiri tanda seru (!)."],
+                ["📘 Pemahaman Bacaan Pendek", "Bacaan: Deni bermain sepeda di taman kota setiap Sabtu sore. Di mana Deni bermain sepeda?", ["Di jalan raya", "Di taman kota", "Di dalam rumah"], 1, "Bacaan menyebutkan Deni bermain sepeda di taman kota."],
+                ["📘 Pemahaman Bacaan Pendek", "Bacaan: Deni selalu memakai helm saat bersepeda agar aman. Apa yang dipakai Deni?", ["Payung", "Helm", "Jas hujan"], 1, "Deni selalu memakai helm agar aman saat bersepeda."],
+                ["📘 Pemahaman Bacaan Pendek", "Bacaan: Lani suka makan buah pepaya yang rasanya manis. Bagaimana rasa buah pepaya?", ["Asam", "Manis", "Pedas"], 1, "Bacaan menjelaskan rasa buah pepaya manis."]
+            ]
+        };
+
+        // Konversi format array ringkas menjadi objek soal terstruktur (tanpa gambar bantuan)
+        const SUBJECT_QUESTIONS = {};
+        Object.keys(RAW_QUESTION_BANKS_SERI2).forEach(subjKey => {
+            SUBJECT_QUESTIONS[subjKey] = RAW_QUESTION_BANKS_SERI2[subjKey].map((item, index) => ({
+                id: index + 1,
+                category: item[0],
+                question: item[1],
+                options: item[2],
+                correctIndex: item[3],
+                explanation: item[4]
+            }));
+        });
+
+        // =========================================================================
+        // EFEK SUARA WEB AUDIO API + PEMBACA SOAL AUDIO (WEB SPEECH API)
+        // =========================================================================
+        const soundFX = {
+            ctx: null,
+            getContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                return this.ctx;
+            },
+            playTone(freq, type, duration, startOffset = 0, gainVal = 0.15) {
+                try {
+                    const ctx = this.getContext();
+                    if (!ctx) return;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+                    gain.gain.setValueAtTime(gainVal, ctx.currentTime + startOffset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + startOffset);
+                    osc.stop(ctx.currentTime + startOffset + duration);
+                } catch (e) {}
+            },
+            playClick() { this.playTone(520, 'sine', 0.08, 0, 0.1); },
+            playCorrect() {
+                this.playTone(523.25, 'triangle', 0.12, 0, 0.18);
+                this.playTone(659.25, 'triangle', 0.12, 0.09, 0.18);
+                this.playTone(783.99, 'triangle', 0.22, 0.18, 0.2);
+            },
+            playWrong() {
+                this.playTone(329.63, 'sine', 0.14, 0, 0.15);
+                this.playTone(261.63, 'sine', 0.22, 0.12, 0.15);
+            },
+            playFanfare() {
+                this.playTone(523.25, 'triangle', 0.12, 0, 0.2);
+                this.playTone(659.25, 'triangle', 0.12, 0.1, 0.2);
+                this.playTone(783.99, 'triangle', 0.12, 0.2, 0.2);
+                this.playTone(1046.5, 'triangle', 0.35, 0.3, 0.22);
+            },
+            playAlert() {
+                this.playTone(660, 'sine', 0.15, 0, 0.2);
+                this.playTone(880, 'sine', 0.25, 0.16, 0.2);
+            }
+        };
+
+        const speechReader = {
+            autoEnabled: true,
+            isSpeaking: false,
+            stop() {
+                try {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (e) {}
+                this.isSpeaking = false;
+                this.updateSpeakingUI(false);
+            },
+            updateSpeakingUI(speaking) {
+                const btn = document.getElementById('btn-read-aloud');
+                const icon = document.getElementById('audio-speaker-icon');
+                const label = document.getElementById('audio-speaker-label');
+                if (!btn || !icon || !label) return;
+                if (speaking) {
+                    btn.classList.add('animate-speaking', 'bg-amber-500', 'hover:bg-amber-600');
+                    btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                    icon.textContent = '🗣️';
+                    label.textContent = 'Membacakan...';
+                } else {
+                    btn.classList.remove('animate-speaking', 'bg-amber-500', 'hover:bg-amber-600');
+                    btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                    icon.textContent = '🔊';
+                    label.textContent = 'Dengarkan Soal';
+                }
+            },
+            cleanTextForSpeech(text) {
+                return String(text || '')
+                    .replace(/\.\.\./g, ' titik titik ')
+                    .replace(/—/g, ', ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            },
+            speakQuestion(qObj, qNumber, subjId) {
+                if (!('speechSynthesis' in window)) {
+                    showToast('Browser ini belum mendukung suara otomatis.');
+                    return;
+                }
+                this.stop();
+
+                const qClean = this.cleanTextForSpeech(qObj.question);
+                const optA = this.cleanTextForSpeech(qObj.options[0]);
+                const optB = this.cleanTextForSpeech(qObj.options[1]);
+                const optC = this.cleanTextForSpeech(qObj.options[2]);
+
+                const fullText = `Soal nomor ${qNumber}. ${qClean}. Pilihan A, ${optA}. Pilihan B, ${optB}. Pilihan C, ${optC}.`;
+
+                try {
+                    const utterance = new SpeechSynthesisUtterance(fullText);
+                    const voices = window.speechSynthesis.getVoices();
+                    const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('id'));
+                    if (idVoice) {
+                        utterance.voice = idVoice;
+                        utterance.lang = idVoice.lang;
+                    } else {
+                        utterance.lang = 'id-ID';
+                    }
+                    // Kecepatan sedikit pelan dan ramah anak kelas 1 SD
+                    utterance.rate = 0.92;
+                    utterance.pitch = 1.05;
+
+                    utterance.onstart = () => {
+                        this.isSpeaking = true;
+                        this.updateSpeakingUI(true);
+                    };
+                    utterance.onend = () => {
+                        this.isSpeaking = false;
+                        this.updateSpeakingUI(false);
+                    };
+                    utterance.onerror = () => {
+                        this.isSpeaking = false;
+                        this.updateSpeakingUI(false);
+                    };
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {
+                    this.updateSpeakingUI(false);
+                }
+            },
+            speakFeedback(text) {
+                if (!this.autoEnabled || !('speechSynthesis' in window)) return;
+                this.stop();
+                try {
+                    const utterance = new SpeechSynthesisUtterance(this.cleanTextForSpeech(text));
+                    const voices = window.speechSynthesis.getVoices();
+                    const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('id'));
+                    if (idVoice) {
+                        utterance.voice = idVoice;
+                        utterance.lang = idVoice.lang;
+                    } else {
+                        utterance.lang = 'id-ID';
+                    }
+                    utterance.rate = 0.95;
+                    utterance.pitch = 1.05;
+                    window.speechSynthesis.speak(utterance);
+                } catch (e) {}
+            }
+        };
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // =========================================================================
+        // STATE & ARSITEKTUR KONEKSI REAL-TIME
+        // =========================================================================
+        const PARENT_PIN = '1234';
+        const DEFAULT_CHILD_NAME = 'Alvin';
+        const state = {
+            selectedSubject: 'matematika',
+            roomCode: 'SERI2A',
+            role: null, // 'anak' | 'ortu'
+            childName: DEFAULT_CHILD_NAME,
+            peer: null,
+            connections: [],
+            parentConn: null,
+            reconnectTimer: null,
+            autoNextTimer: null,
+            broadcastChannel: null,
+            isPeerConnected: false,
+            pinActionCallback: null,
+            parentFilter: 'all',
+            celebrationShown: false,
+            currentQrUrl: '',
+            lastSubjectCommandTs: 0,
+            lastSpokenKey: '',
+            sessionData: {
+                subjectId: 'matematika',
+                roomCode: 'SERI2A',
+                childName: DEFAULT_CHILD_NAME,
+                activeQuestionIndex: 0,
+                answers: {},
+                score: 0,
+                correctCount: 0,
+                wrongCount: 0,
+                helpRequest: null,
+                updatedAt: Date.now()
+            }
+        };
+
+        function getSubjectMeta(subjId) {
+            return SUBJECT_LIST.find(s => s.id === subjId) || SUBJECT_LIST[0];
+        }
+
+        function getActiveQuestions() {
+            const subjId = state.sessionData.subjectId || state.selectedSubject;
+            return SUBJECT_QUESTIONS[subjId] || SUBJECT_QUESTIONS.matematika;
+        }
+
+        function getStorageKey(room, subjId) {
+            return `paket11_seri2_sd1_${room}_${subjId}`;
+        }
+
+        function loadLocalSession(room, subjId) {
+            try {
+                const raw = localStorage.getItem(getStorageKey(room, subjId));
+                if (raw) {
+                    return JSON.parse(raw);
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function saveLocalSession(room, subjId, data) {
+            try {
+                localStorage.setItem(getStorageKey(room, subjId), JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            if (window.__toastTimer) clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2800);
+        }
+
+        function formatTime(ts) {
+            if (!ts) return '-';
+            try {
+                const d = new Date(ts);
+                return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            } catch (e) {
+                return '-';
+            }
+        }
+
+        // =========================================================================
+        // LOGIKA UTAMA APLIKASI
+        // =========================================================================
+        window.app = {
+            init() {
+                lucide.createIcons();
+                this.populateParentDropdown();
+
+                const params = new URLSearchParams(window.location.search);
+                const paramRoom = params.get('room');
+                const paramRole = params.get('role');
+                const paramSubject = params.get('subject');
+
+                if (paramSubject && SUBJECT_QUESTIONS[paramSubject]) {
+                    state.selectedSubject = paramSubject;
+                }
+
+                if (paramRoom) {
+                    const cleanRoom = paramRoom.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+                    document.getElementById('input-room-code').value = cleanRoom || 'SERI2A';
+                } else {
+                    document.getElementById('input-room-code').value = 'SERI2A';
+                }
+
+                this.renderSubjectCards();
+                this.updateHomeSubjectLabels();
+
+                if (paramRole === 'anak' || paramRole === 'child') {
+                    this.startSession('anak');
+                } else if (paramRole === 'ortu' || paramRole === 'parent') {
+                    this.startSession('ortu');
+                } else {
+                    this.showView('view-home');
+                }
+            },
+
+            populateParentDropdown() {
+                const select = document.getElementById('parent-subject-dropdown');
+                if (!select) return;
+                select.innerHTML = '';
+                SUBJECT_LIST.forEach(subj => {
+                    const opt = document.createElement('option');
+                    opt.value = subj.id;
+                    opt.textContent = `${subj.num}. ${subj.icon} ${subj.name} — Seri 2 (30 Soal)`;
+                    select.appendChild(opt);
+                });
+            },
+
+            renderSubjectCards() {
+                const grid = document.getElementById('subject-selector-grid');
+                if (!grid) return;
+                grid.innerHTML = '';
+
+                SUBJECT_LIST.forEach(subj => {
+                    const isSelected = subj.id === state.selectedSubject;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = isSelected
+                        ? 'p-3 sm:p-3.5 rounded-2xl border-2 border-sky-600 bg-sky-50 ring-2 ring-sky-300 text-left transition flex items-start gap-2.5 shadow-sm'
+                        : 'p-3 sm:p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50/40 text-left transition flex items-start gap-2.5';
+
+                    btn.onclick = () => {
+                        soundFX.playClick();
+                        state.selectedSubject = subj.id;
+                        this.renderSubjectCards();
+                        this.updateHomeSubjectLabels();
+                    };
+
+                    btn.innerHTML = `
+                        <span class="text-2xl shrink-0 mt-0.5">${subj.icon}</span>
+                        <div class="min-w-0 flex-grow">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[11px] font-extrabold text-sky-600">Mapel ${subj.num} • Seri 2</span>
+                                ${isSelected ? '<span class="text-[10px] font-extrabold bg-sky-600 text-white px-1.5 py-0.5 rounded-md">Dipilih</span>' : ''}
+                            </div>
+                            <p class="font-kids font-bold text-sm sm:text-base text-slate-800 leading-tight truncate">${subj.name}</p>
+                            <p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">${subj.desc}</p>
+                        </div>
+                    `;
+                    grid.appendChild(btn);
+                });
+            },
+
+            updateHomeSubjectLabels() {
+                const meta = getSubjectMeta(state.selectedSubject);
+                const subEl = document.getElementById('home-btn-child-sub');
+                if (subEl) {
+                    subEl.textContent = `Kerjakan 30 soal ${meta.name} Seri 2`;
+                }
+            },
+
+            generateNewCodeInput() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let code = 'S2';
+                for (let i = 0; i < 4; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                document.getElementById('input-room-code').value = code;
+            },
+
+            getCurrentFormValues() {
+                const rawRoom = document.getElementById('input-room-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const room = rawRoom.length >= 2 ? rawRoom : 'SERI2A';
+                return { room, name: DEFAULT_CHILD_NAME, subjectId: state.selectedSubject };
+            },
+
+            copyTextToClipboard(text) {
+                try {
+                    const temp = document.createElement('input');
+                    temp.value = text;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                } catch (e) {}
+            },
+
+            copyRoomCode() {
+                this.copyTextToClipboard(state.roomCode);
+                showToast(`Kode Sesi Seri 2 "${state.roomCode}" disalin!`);
+            },
+
+            copyDirectLink(targetRole) {
+                const room = state.role ? state.roomCode : this.getCurrentFormValues().room;
+                const subjId = state.role ? (state.sessionData.subjectId || state.selectedSubject) : state.selectedSubject;
+                const baseUrl = window.location.href.split('?')[0];
+                const shareUrl = `${baseUrl}?role=${targetRole}&room=${encodeURIComponent(room)}&subject=${encodeURIComponent(subjId)}`;
+
+                this.copyTextToClipboard(shareUrl);
+                const meta = getSubjectMeta(subjId);
+                const label = targetRole === 'anak' ? 'Tab Anak' : 'HP Orang Tua';
+                showToast(`Tautan ${label} Seri 2 (${meta.name} • Sesi: ${room}) disalin!`);
+            },
+
+            openQrModal(targetRole = 'anak') {
+                const room = state.role ? state.roomCode : this.getCurrentFormValues().room;
+                const subjId = state.role ? (state.sessionData.subjectId || state.selectedSubject) : state.selectedSubject;
+                const meta = getSubjectMeta(subjId);
+                const baseUrl = window.location.href.split('?')[0];
+                const shareUrl = `${baseUrl}?role=${targetRole}&room=${encodeURIComponent(room)}&subject=${encodeURIComponent(subjId)}`;
+
+                state.currentQrUrl = shareUrl;
+                document.getElementById('qr-session-badge').textContent = `${meta.name} Seri 2 • ${room}`;
+                document.getElementById('qr-url-preview').textContent = shareUrl;
+
+                const container = document.getElementById('qr-code-container');
+                container.innerHTML = '';
+
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(container, {
+                        text: shareUrl,
+                        width: 200,
+                        height: 200,
+                        colorDark: '#0c4a6e',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } else {
+                    container.innerHTML = '<p class="text-xs text-rose-500 font-bold p-4">Gagal memuat generator QR Code.</p>';
+                }
+
+                document.getElementById('qr-modal').classList.remove('hidden');
+                lucide.createIcons();
+            },
+
+            closeQrModal() {
+                document.getElementById('qr-modal').classList.add('hidden');
+            },
+
+            copyQrUrl() {
+                if (!state.currentQrUrl) return;
+                this.copyTextToClipboard(state.currentQrUrl);
+                showToast('Tautan dari QR Code berhasil disalin!');
+            },
+
+            showView(viewId) {
+                ['view-home', 'view-child', 'view-parent'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+                document.getElementById(viewId).classList.remove('hidden');
+
+                const headerControls = document.getElementById('header-controls');
+                const subjBadge = document.getElementById('header-subject-badge');
+
+                if (viewId === 'view-child' || viewId === 'view-parent') {
+                    headerControls.classList.remove('hidden');
+                    const meta = getSubjectMeta(state.sessionData.subjectId || state.selectedSubject);
+                    subjBadge.textContent = `${meta.icon} ${meta.name}`;
+                    subjBadge.classList.remove('hidden');
+                    document.getElementById('header-room-code').textContent = state.roomCode;
+                    document.getElementById('switch-role-text').textContent =
+                        viewId === 'view-child' ? 'Mode Orang Tua' : 'Mode Anak';
+                } else {
+                    headerControls.classList.add('hidden');
+                    subjBadge.classList.add('hidden');
+                    speechReader.stop();
+                }
+                lucide.createIcons();
+            },
+
+            requestGoHome() {
+                if (state.role === 'anak') {
+                    this.openPinModal(() => {
+                        speechReader.stop();
+                        this.cleanupConnections();
+                        state.role = null;
+                        this.renderSubjectCards();
+                        this.showView('view-home');
+                    });
+                } else {
+                    speechReader.stop();
+                    this.cleanupConnections();
+                    state.role = null;
+                    this.renderSubjectCards();
+                    this.showView('view-home');
+                }
+            },
+
+            handleRoleSwitchClick() {
+                if (state.role === 'anak') {
+                    this.openPinModal(() => {
+                        speechReader.stop();
+                        this.startSession('ortu');
+                    });
+                } else {
+                    this.startSession('anak');
+                }
+            },
+
+            openPinModal(callback) {
+                state.pinActionCallback = callback;
+                document.getElementById('pin-input').value = '';
+                document.getElementById('pin-error').classList.add('hidden');
+                document.getElementById('pin-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('pin-input').focus(), 100);
+            },
+
+            closePinModal() {
+                document.getElementById('pin-modal').classList.add('hidden');
+                state.pinActionCallback = null;
+            },
+
+            verifyPin() {
+                const entered = document.getElementById('pin-input').value.trim();
+                if (entered === PARENT_PIN) {
+                    const cb = state.pinActionCallback;
+                    this.closePinModal();
+                    if (cb) cb();
+                } else {
+                    document.getElementById('pin-error').classList.remove('hidden');
+                }
+            },
+
+            // =====================================================================
+            // KONTROL PEMBACA AUDIO (MODE ANAK)
+            // =====================================================================
+            toggleAutoAudio() {
+                speechReader.autoEnabled = !speechReader.autoEnabled;
+                const statusEl = document.getElementById('auto-audio-status');
+                const btnEl = document.getElementById('btn-toggle-auto-audio');
+                if (speechReader.autoEnabled) {
+                    statusEl.textContent = 'Auto: ON';
+                    btnEl.className = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 transition';
+                    showToast('🔊 Suara pembaca soal otomatis diaktifkan!');
+                    this.readCurrentQuestionAloud(true);
+                } else {
+                    speechReader.stop();
+                    statusEl.textContent = 'Auto: OFF';
+                    btnEl.className = 'bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 transition';
+                    showToast('🔇 Suara pembaca otomatis dimatikan.');
+                }
+            },
+
+            readCurrentQuestionAloud(forceSpeak = false) {
+                if (state.role !== 'anak') return;
+                if (!forceSpeak && !speechReader.autoEnabled) return;
+
+                const subjId = state.sessionData.subjectId || state.selectedSubject;
+                const questions = getActiveQuestions();
+                const qIdx = state.sessionData.activeQuestionIndex || 0;
+                const q = questions[qIdx];
+                if (!q) return;
+
+                const spokenKey = `${subjId}_${qIdx}`;
+                if (!forceSpeak && state.lastSpokenKey === spokenKey) {
+                    return;
+                }
+                state.lastSpokenKey = spokenKey;
+                speechReader.speakQuestion(q, qIdx + 1, subjId);
+            },
+
+            // =====================================================================
+            // MANAJEMEN SESI & KONEKSI REAL-TIME (PEERJS + BROADCAST + STORAGE)
+            // =====================================================================
+            cleanupConnections() {
+                speechReader.stop();
+                if (state.autoNextTimer) {
+                    clearTimeout(state.autoNextTimer);
+                    state.autoNextTimer = null;
+                }
+                if (state.reconnectTimer) {
+                    clearInterval(state.reconnectTimer);
+                    state.reconnectTimer = null;
+                }
+                if (state.parentConn) {
+                    try { state.parentConn.close(); } catch (e) {}
+                    state.parentConn = null;
+                }
+                state.connections.forEach(conn => {
+                    try { conn.close(); } catch (e) {}
+                });
+                state.connections = [];
+                if (state.peer) {
+                    try { state.peer.destroy(); } catch (e) {}
+                    state.peer = null;
+                }
+                if (state.broadcastChannel) {
+                    try { state.broadcastChannel.close(); } catch (e) {}
+                    state.broadcastChannel = null;
+                }
+                state.isPeerConnected = false;
+            },
+
+            updateConnectionUI(connected, labelText) {
+                state.isPeerConnected = connected;
+                const badge = document.getElementById('conn-badge');
+                const dot = document.getElementById('conn-dot');
+                const text = document.getElementById('conn-text');
+
+                if (badge && dot) {
+                    if (connected) {
+                        badge.className = 'bg-emerald-50 border border-emerald-300 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold text-emerald-800';
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping';
+                    } else {
+                        badge.className = 'bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold text-amber-800';
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse';
+                    }
+                }
+                if (text) text.textContent = labelText;
+
+                if (state.role === 'ortu') {
+                    const ping = document.getElementById('parent-live-ping');
+                    const pDot = document.getElementById('parent-live-dot');
+                    const pill = document.getElementById('parent-status-pill');
+
+                    if (ping && pDot && pill) {
+                        if (connected) {
+                            ping.classList.remove('hidden');
+                            pDot.className = 'absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full';
+                            pill.className = 'bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full';
+                            pill.textContent = '● TERHUBUNG REAL-TIME';
+                        } else {
+                            ping.classList.add('hidden');
+                            pDot.className = 'absolute -top-1 -right-1 w-4 h-4 bg-amber-400 border-2 border-white rounded-full';
+                            pill.className = 'bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full';
+                            pill.textContent = '● MENUNGGU TAB ANAK ONLINE';
+                        }
+                    }
+                }
+            },
+
+            canUseExternalWebSocket() {
+                try {
+                    if (window.self !== window.top && window.location.protocol === 'about:') {
+                        return false;
+                    }
+                    return typeof WebSocket !== 'undefined';
+                } catch (e) {
+                    return false;
+                }
+            },
+
+            loadOrCreateSubjectSession(room, subjId) {
+                const saved = loadLocalSession(room, subjId);
+                if (saved && saved.roomCode === room && saved.subjectId === subjId) {
+                    saved.childName = DEFAULT_CHILD_NAME;
+                    return saved;
+                }
+                const fresh = {
+                    subjectId: subjId,
+                    roomCode: room,
+                    childName: DEFAULT_CHILD_NAME,
+                    activeQuestionIndex: 0,
+                    answers: {},
+                    score: 0,
+                    correctCount: 0,
+                    wrongCount: 0,
+                    helpRequest: null,
+                    updatedAt: Date.now()
+                };
+                saveLocalSession(room, subjId, fresh);
+                return fresh;
+            },
+
+            initChildPeerHost(room) {
+                const hostPeerId = `paket11-seri2-sd1-${room.toLowerCase()}-anak`;
+                this.updateConnectionUI(false, 'Menyiapkan Koneksi Sesi...');
+
+                if (typeof Peer === 'undefined' || !this.canUseExternalWebSocket()) {
+                    this.updateConnectionUI(true, 'Mode Pratinjau / Lokal Aktif');
+                    return;
+                }
+
+                try {
+                    const peer = new Peer(hostPeerId, { debug: 0 });
+                    state.peer = peer;
+
+                    peer.on('open', () => {
+                        this.updateConnectionUI(false, 'Siap Dipantau Orang Tua');
+                    });
+
+                    peer.on('connection', (conn) => {
+                        state.connections.push(conn);
+
+                        conn.on('open', () => {
+                            this.updateConnectionUI(true, 'Terhubung Real-Time ke HP Orang Tua');
+                            showToast('👩🏻‍💼👨🏽‍💼 Orang Tua terhubung memantau!');
+                            conn.send({
+                                type: 'SYNC_STATE',
+                                payload: state.sessionData
+                            });
+                        });
+
+                        conn.on('data', (msg) => {
+                            this.handleIncomingMessage(msg, conn);
+                        });
+
+                        conn.on('close', () => {
+                            state.connections = state.connections.filter(c => c !== conn);
+                            if (state.connections.length === 0) {
+                                this.updateConnectionUI(false, 'Siap Dipantau Orang Tua');
+                            }
+                        });
+                    });
+
+                    peer.on('error', (err) => {
+                        if (err && err.type === 'unavailable-id') {
+                            try {
+                                const fallbackPeer = new Peer(undefined, { debug: 0 });
+                                state.peer = fallbackPeer;
+                            } catch (e) {}
+                            this.updateConnectionUI(false, 'Sesi Lokal Aktif');
+                        } else {
+                            this.updateConnectionUI(false, 'Sesi Lokal Aktif');
+                        }
+                    });
+                } catch (e) {
+                    this.updateConnectionUI(true, 'Mode Pratinjau / Lokal Aktif');
+                }
+            },
+
+            initParentPeerClient(room) {
+                const targetHostId = `paket11-seri2-sd1-${room.toLowerCase()}-anak`;
+                this.updateConnectionUI(false, 'Menunggu Perangkat Anak Online...');
+
+                if (typeof Peer === 'undefined' || !this.canUseExternalWebSocket()) {
+                    this.updateConnectionUI(true, 'Mode Pratinjau / Lokal Aktif');
+                    return;
+                }
+
+                try {
+                    const peer = new Peer(undefined, { debug: 0 });
+                    state.peer = peer;
+
+                    const connectToChild = () => {
+                        if (!state.peer || state.peer.destroyed || state.role !== 'ortu') return;
+                        if (state.parentConn && state.parentConn.open) return;
+
+                        if (state.parentConn) {
+                            try { state.parentConn.close(); } catch (e) {}
+                        }
+
+                        try {
+                            const conn = peer.connect(targetHostId, { reliable: true });
+                            state.parentConn = conn;
+
+                            conn.on('open', () => {
+                                this.updateConnectionUI(true, 'Terhubung Real-Time ke Tab Anak');
+                                showToast('✅ Terhubung langsung ke perangkat anak!');
+                                conn.send({ type: 'REQUEST_SYNC' });
+                            });
+
+                            conn.on('data', (msg) => {
+                                this.handleIncomingMessage(msg, conn);
+                            });
+
+                            conn.on('close', () => {
+                                this.updateConnectionUI(false, 'Menunggu Perangkat Anak Online...');
+                            });
+
+                            conn.on('error', () => {
+                                this.updateConnectionUI(false, 'Menunggu Perangkat Anak Online...');
+                            });
+                        } catch (e) {
+                            this.updateConnectionUI(false, 'Sesi Lokal Aktif');
+                        }
+                    };
+
+                    peer.on('open', () => {
+                        connectToChild();
+                        state.reconnectTimer = setInterval(connectToChild, 3000);
+                    });
+
+                    peer.on('error', () => {
+                        this.updateConnectionUI(false, 'Sesi Lokal Aktif');
+                    });
+                } catch (e) {
+                    this.updateConnectionUI(true, 'Mode Pratinjau / Lokal Aktif');
+                }
+            },
+
+            startSession(role) {
+                this.cleanupConnections();
+                const { room, name, subjectId } = this.getCurrentFormValues();
+                state.roomCode = room;
+                state.role = role;
+                state.childName = name;
+                state.selectedSubject = subjectId;
+                state.lastSpokenKey = '';
+                state.sessionData = this.loadOrCreateSubjectSession(room, subjectId);
+
+                try {
+                    state.broadcastChannel = new BroadcastChannel(`paket11_seri2_bc_${room}`);
+                    state.broadcastChannel.onmessage = (event) => {
+                        this.handleIncomingMessage(event.data, null);
+                    };
+                } catch (e) {}
+
+                window.onstorage = (e) => {
+                    if (state.role === 'anak' && e.key === `paket11_seri2_active_subj_${room}` && e.newValue) {
+                        try {
+                            const cmd = JSON.parse(e.newValue);
+                            if (cmd && cmd.subjectId && (cmd.timestamp || 0) > state.lastSubjectCommandTs) {
+                                state.lastSubjectCommandTs = cmd.timestamp || Date.now();
+                                this.applySubjectChangeOnChild(cmd.subjectId, true);
+                            }
+                        } catch (err) {}
+                        return;
+                    }
+                    const activeSubj = state.sessionData.subjectId || state.selectedSubject;
+                    if (e.key === getStorageKey(room, activeSubj) && e.newValue) {
+                        try {
+                            const updated = JSON.parse(e.newValue);
+                            state.sessionData = updated;
+                            if (state.role === 'anak') this.renderChildView();
+                            if (state.role === 'ortu') this.renderParentView();
+                        } catch (err) {}
+                    }
+                };
+
+                if (role === 'anak') {
+                    this.showView('view-child');
+                    this.renderChildView();
+                    this.initChildPeerHost(room);
+                } else {
+                    this.showView('view-parent');
+                    this.renderParentView();
+                    this.initParentPeerClient(room);
+                }
+            },
+
+            broadcastChildState() {
+                const subjId = state.sessionData.subjectId || state.selectedSubject;
+                state.sessionData.updatedAt = Date.now();
+                saveLocalSession(state.roomCode, subjId, state.sessionData);
+
+                const packet = {
+                    type: 'SYNC_STATE',
+                    payload: state.sessionData
+                };
+
+                state.connections.forEach(conn => {
+                    if (conn && conn.open) {
+                        try { conn.send(packet); } catch (e) {}
+                    }
+                });
+
+                if (state.broadcastChannel) {
+                    try { state.broadcastChannel.postMessage(packet); } catch (e) {}
+                }
+            },
+
+            sendCommandToChild(packet) {
+                let sentViaPeer = false;
+                if (state.parentConn && state.parentConn.open) {
+                    try {
+                        state.parentConn.send(packet);
+                        sentViaPeer = true;
+                    } catch (e) {}
+                }
+                if (state.broadcastChannel) {
+                    try { state.broadcastChannel.postMessage(packet); } catch (e) {}
+                }
+                if (packet && packet.type === 'CHANGE_SUBJECT' && packet.subjectId) {
+                    try {
+                        localStorage.setItem(`paket11_seri2_active_subj_${state.roomCode}`, JSON.stringify({
+                            subjectId: packet.subjectId,
+                            timestamp: packet.timestamp || Date.now()
+                        }));
+                    } catch (e) {}
+                }
+                return sentViaPeer;
+            },
+
+            applySubjectChangeOnChild(newSubjId, notifyUser = false) {
+                if (!SUBJECT_QUESTIONS[newSubjId]) return;
+                speechReader.stop();
+                if (state.autoNextTimer) {
+                    clearTimeout(state.autoNextTimer);
+                    state.autoNextTimer = null;
+                }
+                state.selectedSubject = newSubjId;
+                state.celebrationShown = false;
+                state.lastSpokenKey = '';
+                this.closeCelebrationModal();
+                state.sessionData = this.loadOrCreateSubjectSession(state.roomCode, newSubjId);
+                this.showView('view-child');
+                this.renderChildView();
+                this.broadcastChildState();
+
+                if (notifyUser) {
+                    const meta = getSubjectMeta(newSubjId);
+                    soundFX.playAlert();
+                    showToast(`📚 Orang tua memilih mapel Seri 2: ${meta.name}!`);
+                }
+            },
+
+            handleIncomingMessage(msg, conn) {
+                if (!msg || !msg.type) return;
+
+                if (state.role === 'anak') {
+                    if (msg.type === 'REQUEST_SYNC' && conn && conn.open) {
+                        conn.send({ type: 'SYNC_STATE', payload: state.sessionData });
+                    } else if (msg.type === 'STICKER') {
+                        document.getElementById('modal-sticker-emoji').textContent = msg.emoji || '🌟';
+                        document.getElementById('modal-sticker-text').textContent = msg.message || 'Semangat!';
+                        document.getElementById('encouragement-modal').classList.remove('hidden');
+                        soundFX.playFanfare();
+                    } else if (msg.type === 'RESET_ALL') {
+                        this.executeResetOnChild();
+                        showToast('🔄 Orang tua mereset latihan soal dari awal.');
+                    } else if (msg.type === 'CHANGE_SUBJECT' && msg.subjectId) {
+                        const cmdTs = msg.timestamp || Date.now();
+                        if (cmdTs > state.lastSubjectCommandTs) {
+                            state.lastSubjectCommandTs = cmdTs;
+                            this.applySubjectChangeOnChild(msg.subjectId, true);
+                        }
+                    }
+                } else if (state.role === 'ortu') {
+                    if (msg.type === 'SYNC_STATE' && msg.payload) {
+                        const incomingSubj = msg.payload.subjectId;
+                        const currentParentSubj = state.sessionData.subjectId || state.selectedSubject;
+                        if (incomingSubj && SUBJECT_QUESTIONS[incomingSubj] && incomingSubj !== currentParentSubj) {
+                            state.selectedSubject = incomingSubj;
+                        }
+                        const prevHelpTs = state.sessionData.helpRequest?.timestamp || 0;
+                        state.sessionData = msg.payload;
+                        saveLocalSession(state.roomCode, state.selectedSubject, state.sessionData);
+                        this.showView('view-parent');
+                        this.renderParentView();
+
+                        const newHelp = state.sessionData.helpRequest;
+                        if (newHelp && newHelp.timestamp > prevHelpTs) {
+                            soundFX.playAlert();
+                            const banner = document.getElementById('parent-help-banner');
+                            document.getElementById('parent-help-detail').textContent =
+                                `${DEFAULT_CHILD_NAME} meminta bantuan pada Soal #${newHelp.questionNumber}!`;
+                            banner.classList.remove('hidden');
+                        }
+                    }
+                }
+            },
+
+            // =====================================================================
+            // FITUR INTERAKTIF MODE ANAK
+            // =====================================================================
+            renderChildView() {
+                const data = state.sessionData;
+                const subjId = data.subjectId || state.selectedSubject;
+                const meta = getSubjectMeta(subjId);
+                const questions = getActiveQuestions();
+
+                document.getElementById('child-subject-icon').textContent = meta.icon;
+                document.getElementById('child-subject-title').textContent = `${meta.num}. ${meta.name} • Seri 2`;
+                document.getElementById('child-display-name').textContent = DEFAULT_CHILD_NAME;
+
+                const answersMap = data.answers || {};
+                const answeredCount = Object.keys(answersMap).length;
+                const totalQ = questions.length;
+                const score = Math.round(((data.correctCount || 0) / totalQ) * 100);
+
+                document.getElementById('child-answered-progress').textContent = `Terjawab: ${answeredCount} dari ${totalQ} soal`;
+                document.getElementById('child-score-badge').textContent = `⭐ Nilai: ${score}`;
+                document.getElementById('child-progress-bar').style.width = `${Math.round((answeredCount / totalQ) * 100)}%`;
+
+                if (answeredCount === 0) {
+                    state.celebrationShown = false;
+                }
+
+                const finishContainer = document.getElementById('child-finish-container');
+                if (answeredCount === totalQ) {
+                    finishContainer.classList.remove('hidden');
+                    if (!state.celebrationShown) {
+                        state.celebrationShown = true;
+                        this.openCelebrationModal();
+                    }
+                } else {
+                    finishContainer.classList.add('hidden');
+                }
+
+                const qIdx = data.activeQuestionIndex || 0;
+                const q = questions[qIdx];
+                if (!q) return;
+
+                document.getElementById('q-category').textContent = q.category;
+                document.getElementById('q-number-badge').textContent = `Soal ${qIdx + 1} / ${totalQ}`;
+                document.getElementById('q-text').textContent = q.question;
+
+                const savedAns = answersMap[String(qIdx)];
+                const optionsContainer = document.getElementById('q-options');
+                optionsContainer.innerHTML = '';
+
+                const labels = ['A', 'B', 'C'];
+                const baseStyles = [
+                    'bg-sky-50 hover:bg-sky-100 border-sky-200 text-sky-950',
+                    'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-950',
+                    'bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-950'
+                ];
+
+                q.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    let styleClass = baseStyles[optIdx];
+
+                    if (savedAns) {
+                        btn.disabled = true;
+                        if (optIdx === q.correctIndex) {
+                            styleClass = 'bg-emerald-500 border-emerald-600 text-white ring-4 ring-emerald-200 cursor-not-allowed';
+                        } else if (optIdx === savedAns.selectedIndex && !savedAns.isCorrect) {
+                            styleClass = 'bg-rose-500 border-rose-600 text-white cursor-not-allowed';
+                        } else {
+                            styleClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-65 cursor-not-allowed';
+                        }
+                    } else {
+                        btn.onclick = () => this.selectChildOption(qIdx, optIdx);
+                    }
+
+                    btn.className = `btn-3d w-full p-4 sm:p-5 rounded-2xl border-2 font-kids text-lg sm:text-xl font-bold flex items-center gap-4 text-left transition ${styleClass}`;
+
+                    btn.innerHTML = `
+                        <span class="w-10 h-10 rounded-xl bg-white/90 text-slate-800 flex items-center justify-center text-lg font-extrabold shrink-0 shadow-xs">
+                            ${labels[optIdx]}
+                        </span>
+                        <span class="leading-snug flex-grow">${optText}</span>
+                        ${savedAns ? '<span class="text-xs bg-black/15 px-2.5 py-1 rounded-lg font-sans font-bold shrink-0">🔒 Terkunci</span>' : ''}
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+
+                const feedbackBox = document.getElementById('child-feedback-box');
+                const autoNextHint = document.getElementById('feedback-auto-next');
+                if (savedAns) {
+                    feedbackBox.classList.remove('hidden');
+                    if (savedAns.isCorrect) {
+                        feedbackBox.className = 'mt-5 p-4 rounded-2xl text-center animate-pop bg-emerald-50 border-2 border-emerald-200 text-emerald-800';
+                        document.getElementById('feedback-icon').textContent = '🌟';
+                        document.getElementById('feedback-title').textContent = 'Hebat! Jawabanmu Benar!';
+                        document.getElementById('feedback-desc').textContent = q.explanation;
+                    } else {
+                        feedbackBox.className = 'mt-5 p-4 rounded-2xl text-center animate-pop bg-rose-50 border-2 border-rose-200 text-rose-800';
+                        document.getElementById('feedback-icon').textContent = '💡';
+                        document.getElementById('feedback-title').textContent = `Jawaban yang tepat: ${labels[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+                        document.getElementById('feedback-desc').textContent = q.explanation;
+                    }
+                    if (state.autoNextTimer) {
+                        autoNextHint.classList.remove('hidden');
+                    } else {
+                        autoNextHint.classList.add('hidden');
+                    }
+                } else {
+                    feedbackBox.classList.add('hidden');
+                    autoNextHint.classList.add('hidden');
+                    // Bacakan soal secara audio jika belum dijawab
+                    this.readCurrentQuestionAloud(false);
+                }
+            },
+
+            selectChildOption(qIdx, selectedIdx) {
+                const answers = { ...(state.sessionData.answers || {}) };
+                if (answers[String(qIdx)]) return;
+
+                speechReader.stop();
+                const questions = getActiveQuestions();
+                const q = questions[qIdx];
+                const isCorrect = selectedIdx === q.correctIndex;
+
+                if (isCorrect) {
+                    soundFX.playCorrect();
+                    speechReader.speakFeedback('Benar! Hebat!');
+                } else {
+                    soundFX.playWrong();
+                    speechReader.speakFeedback(`Kurang tepat. Jawaban benar adalah ${q.options[q.correctIndex]}`);
+                }
+
+                answers[String(qIdx)] = {
+                    selectedIndex: selectedIdx,
+                    isCorrect: isCorrect,
+                    timestamp: Date.now()
+                };
+
+                let correctCount = 0;
+                let wrongCount = 0;
+                Object.values(answers).forEach(item => {
+                    if (item.isCorrect) correctCount++;
+                    else wrongCount++;
+                });
+
+                state.sessionData.answers = answers;
+                state.sessionData.correctCount = correctCount;
+                state.sessionData.wrongCount = wrongCount;
+                state.sessionData.score = Math.round((correctCount / questions.length) * 100);
+                state.sessionData.activeQuestionIndex = qIdx;
+
+                if (state.autoNextTimer) {
+                    clearTimeout(state.autoNextTimer);
+                    state.autoNextTimer = null;
+                }
+
+                const totalQ = questions.length;
+                if (Object.keys(answers).length < totalQ) {
+                    // Beri jeda 2.2 detik agar suara umpan balik selesai sebelum membacakan soal berikutnya
+                    state.autoNextTimer = setTimeout(() => {
+                        state.autoNextTimer = null;
+                        let nextUnanswered = -1;
+                        for (let i = qIdx + 1; i < totalQ; i++) {
+                            if (!state.sessionData.answers[String(i)]) {
+                                nextUnanswered = i;
+                                break;
+                            }
+                        }
+                        if (nextUnanswered === -1) {
+                            for (let i = 0; i < totalQ; i++) {
+                                if (!state.sessionData.answers[String(i)]) {
+                                    nextUnanswered = i;
+                                    break;
+                                }
+                            }
+                        }
+                        if (nextUnanswered !== -1) {
+                            this.jumpToQuestion(nextUnanswered);
+                        }
+                    }, 2200);
+                }
+
+                this.renderChildView();
+                this.broadcastChildState();
+            },
+
+            jumpToQuestion(idx) {
+                if (state.autoNextTimer) {
+                    clearTimeout(state.autoNextTimer);
+                    state.autoNextTimer = null;
+                }
+                state.lastSpokenKey = '';
+                state.sessionData.activeQuestionIndex = idx;
+                this.renderChildView();
+                this.broadcastChildState();
+            },
+
+            sendHelpRequest() {
+                soundFX.playAlert();
+                const currentQNum = (state.sessionData.activeQuestionIndex || 0) + 1;
+                state.sessionData.helpRequest = {
+                    questionNumber: currentQNum,
+                    timestamp: Date.now()
+                };
+                this.broadcastChildState();
+                showToast(`🙋‍♂️ Permintaan bantuan untuk Soal #${currentQNum} dikirim ke Orang Tua!`);
+            },
+
+            executeResetOnChild() {
+                speechReader.stop();
+                state.sessionData.activeQuestionIndex = 0;
+                state.sessionData.answers = {};
+                state.sessionData.score = 0;
+                state.sessionData.correctCount = 0;
+                state.sessionData.wrongCount = 0;
+                state.sessionData.helpRequest = null;
+                state.celebrationShown = false;
+                state.lastSpokenKey = '';
+                this.closeCelebrationModal();
+                this.renderChildView();
+                this.broadcastChildState();
+            },
+
+            openCelebrationModal() {
+                speechReader.stop();
+                const meta = getSubjectMeta(state.sessionData.subjectId || state.selectedSubject);
+                const questions = getActiveQuestions();
+                const correct = state.sessionData.correctCount || 0;
+                const score = Math.round((correct / questions.length) * 100);
+                document.getElementById('celeb-subtitle').textContent = `Kamu telah menyelesaikan 30 soal ${meta.name} Seri 2!`;
+                document.getElementById('celeb-score').textContent = score;
+                document.getElementById('celeb-detail').textContent = `Benar ${correct} dari ${questions.length} soal`;
+                document.getElementById('celebration-modal').classList.remove('hidden');
+                soundFX.playFanfare();
+            },
+
+            closeCelebrationModal() {
+                document.getElementById('celebration-modal').classList.add('hidden');
+            },
+
+            closeEncouragementModal() {
+                document.getElementById('encouragement-modal').classList.add('hidden');
+            },
+
+            // =====================================================================
+            // FITUR INTERAKTIF MODE ORANG TUA (REAL-TIME DASHBOARD)
+            // =====================================================================
+            renderAllSubjectsRecap() {
+                const container = document.getElementById('parent-all-subjects-recap');
+                const avgEl = document.getElementById('recap-average-score');
+                const roomBadgeEl = document.getElementById('recap-room-code');
+                if (!container) return;
+
+                if (roomBadgeEl) roomBadgeEl.textContent = state.roomCode;
+                container.innerHTML = '';
+
+                let totalScoreWorked = 0;
+                let workedSubjectsCount = 0;
+                const activeSubjId = state.sessionData.subjectId || state.selectedSubject;
+
+                SUBJECT_LIST.forEach(subj => {
+                    const totalQ = (SUBJECT_QUESTIONS[subj.id] || []).length || 30;
+                    const sData = (subj.id === activeSubjId)
+                        ? state.sessionData
+                        : loadLocalSession(state.roomCode, subj.id);
+
+                    const answersMap = (sData && sData.answers) ? sData.answers : {};
+                    const answeredCount = Object.keys(answersMap).length;
+                    const correctCount = (sData && sData.correctCount) ? sData.correctCount : 0;
+                    const wrongCount = (sData && sData.wrongCount) ? sData.wrongCount : 0;
+                    const score = answeredCount > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
+
+                    if (answeredCount > 0) {
+                        totalScoreWorked += score;
+                        workedSubjectsCount++;
+                    }
+
+                    let statusBadge = '<span class="bg-slate-100 text-slate-500 text-[11px] font-bold px-2 py-0.5 rounded-full">Belum Dikerjakan</span>';
+                    let scoreColor = 'text-slate-400';
+                    if (answeredCount === totalQ) {
+                        statusBadge = '<span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2 py-0.5 rounded-full">✅ Selesai (30/30)</span>';
+                        scoreColor = score >= 75 ? 'text-emerald-600' : 'text-amber-600';
+                    } else if (answeredCount > 0) {
+                        statusBadge = `<span class="bg-sky-100 text-sky-700 text-[11px] font-bold px-2 py-0.5 rounded-full">⏳ Proses (${answeredCount}/30)</span>`;
+                        scoreColor = 'text-sky-600';
+                    }
+
+                    const card = document.createElement('div');
+                    const isCurrent = subj.id === activeSubjId;
+                    card.className = isCurrent
+                        ? 'p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-50/50 cursor-pointer transition hover:shadow-sm'
+                        : 'p-3.5 rounded-2xl border-2 border-slate-100 bg-slate-50/50 hover:border-sky-200 cursor-pointer transition hover:shadow-sm';
+                    card.onclick = () => {
+                        if (subj.id !== activeSubjId) {
+                            this.changeSubjectFromParent(subj.id);
+                        }
+                    };
+
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-xl shrink-0">${subj.icon}</span>
+                                <div class="min-w-0">
+                                    <p class="text-[10px] font-extrabold text-slate-400 uppercase">Mapel ${subj.num} • Seri 2</p>
+                                    <h4 class="font-kids font-bold text-sm text-slate-800 truncate">${subj.name}</h4>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="font-kids text-2xl font-bold ${scoreColor}">${score}</span>
+                                <span class="text-[10px] font-bold text-slate-400 block -mt-1">Nilai</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-200/70">
+                            <span class="font-bold text-slate-600">Benar: <b class="text-emerald-600">${correctCount}</b> • Salah: <b class="text-rose-500">${wrongCount}</b></span>
+                            ${statusBadge}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+                if (avgEl) {
+                    const avg = workedSubjectsCount > 0 ? Math.round(totalScoreWorked / workedSubjectsCount) : 0;
+                    avgEl.textContent = `${avg} / 100 (${workedSubjectsCount}/11 Mapel)`;
+                }
+            },
+
+            changeSubjectFromParent(newSubjId) {
+                if (!SUBJECT_QUESTIONS[newSubjId]) return;
+                const cmdTs = Date.now();
+                state.lastSubjectCommandTs = cmdTs;
+                state.selectedSubject = newSubjId;
+                state.sessionData = this.loadOrCreateSubjectSession(state.roomCode, newSubjId);
+                this.showView('view-parent');
+                this.renderParentView();
+                this.dismissHelpBanner();
+
+                const cmdPacket = {
+                    type: 'CHANGE_SUBJECT',
+                    subjectId: newSubjId,
+                    timestamp: cmdTs
+                };
+                this.sendCommandToChild(cmdPacket);
+
+                const meta = getSubjectMeta(newSubjId);
+                showToast(`📚 Mata pelajaran Seri 2 di layar anak diganti ke ${meta.name}!`);
+            },
+
+            setParentFilter(filterType) {
+                state.parentFilter = filterType;
+                const buttons = {
+                    all: 'filter-all',
+                    wrong: 'filter-wrong',
+                    correct: 'filter-correct',
+                    unanswered: 'filter-unanswered'
+                };
+                Object.entries(buttons).forEach(([key, id]) => {
+                    const el = document.getElementById(id);
+                    if (key === filterType) {
+                        el.className = key === 'wrong'
+                            ? 'px-3 py-1.5 rounded-lg bg-rose-600 text-white'
+                            : 'px-3 py-1.5 rounded-lg bg-slate-800 text-white';
+                    } else {
+                        el.className = 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200';
+                    }
+                });
+                this.renderParentView();
+            },
+
+            dismissHelpBanner() {
+                document.getElementById('parent-help-banner').classList.add('hidden');
+            },
+
+            renderParentView() {
+                const data = state.sessionData;
+                const subjId = data.subjectId || state.selectedSubject;
+                const meta = getSubjectMeta(subjId);
+                const questions = getActiveQuestions();
+
+                document.getElementById('parent-subject-dropdown').value = subjId;
+                document.getElementById('parent-subject-icon').textContent = meta.icon;
+                document.getElementById('parent-subject-name').textContent = `${meta.num}. ${meta.name} (Seri 2)`;
+                document.getElementById('parent-list-heading').textContent = `Rincian 30 Soal ${meta.name} Seri 2 (Live)`;
+
+                document.getElementById('parent-child-name').textContent = DEFAULT_CHILD_NAME;
+                document.getElementById('parent-code-text').textContent = data.roomCode;
+                document.getElementById('parent-last-update').textContent = formatTime(data.updatedAt);
+
+                const answersMap = data.answers || {};
+                const answeredCount = Object.keys(answersMap).length;
+                const correctCount = data.correctCount || 0;
+                const wrongCount = data.wrongCount || 0;
+                const totalQ = questions.length;
+                const score = Math.round((correctCount / totalQ) * 100);
+                const activeIdx = data.activeQuestionIndex || 0;
+
+                document.getElementById('stat-score').textContent = score;
+                document.getElementById('stat-progress').textContent = `${answeredCount} / ${totalQ}`;
+                document.getElementById('stat-correct').textContent = correctCount;
+                document.getElementById('stat-wrong').textContent = wrongCount;
+                document.getElementById('stat-active-q').textContent = `No. ${activeIdx + 1}`;
+
+                if (answeredCount === totalQ) {
+                    document.getElementById('parent-live-activity').textContent = `🏆 Selesai mengerjakan semua 30 soal ${meta.name} Seri 2! Nilai Akhir: ${score}`;
+                } else {
+                    document.getElementById('parent-live-activity').textContent = `Sedang mendengarkan & mengerjakan Soal #${activeIdx + 1} (${questions[activeIdx]?.category || ''})`;
+                }
+
+                const listContainer = document.getElementById('parent-answers-list');
+                listContainer.innerHTML = '';
+
+                const labels = ['A', 'B', 'C'];
+                let shownCount = 0;
+
+                questions.forEach((q, idx) => {
+                    const ans = answersMap[String(idx)];
+
+                    if (state.parentFilter === 'wrong' && (!ans || ans.isCorrect)) return;
+                    if (state.parentFilter === 'correct' && (!ans || !ans.isCorrect)) return;
+                    if (state.parentFilter === 'unanswered' && ans) return;
+                    shownCount++;
+
+                    const isOpened = activeIdx === idx && answeredCount < totalQ;
+                    const correctLabel = `${labels[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+                    let cardStyle = 'border-slate-100 bg-slate-50/40';
+                    let badgeHtml = '<span class="bg-slate-200 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-full">Belum Dijawab</span>';
+                    let childChoiceHtml = '<span class="text-slate-400 italic">Pilihan anak: Belum dijawab</span>';
+
+                    if (ans) {
+                        const chosenLabel = `${labels[ans.selectedIndex]}. ${q.options[ans.selectedIndex]}`;
+
+                        if (ans.isCorrect) {
+                            cardStyle = 'border-emerald-200 bg-emerald-50/40';
+                            badgeHtml = '<span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">✅ Benar</span>';
+                            childChoiceHtml = `<span class="text-emerald-700 font-bold">Pilihan anak: ${chosenLabel}</span>`;
+                        } else {
+                            cardStyle = 'border-rose-200 bg-rose-50/40';
+                            badgeHtml = '<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">❌ Salah</span>';
+                            childChoiceHtml = `<span class="text-rose-600 font-bold">Pilihan anak: ${chosenLabel}</span>`;
+                        }
+                    } else if (isOpened) {
+                        cardStyle = 'border-sky-300 bg-sky-50 ring-2 ring-sky-100';
+                        badgeHtml = '<span class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse">🎧 Sedang Dibuka</span>';
+                    }
+
+                    const row = document.createElement('div');
+                    row.className = `p-3.5 sm:p-4 rounded-2xl border-2 ${cardStyle} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition`;
+                    row.innerHTML = `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-kids font-bold text-sm text-slate-800 bg-white px-2 py-0.5 rounded-lg border border-slate-200">#${idx + 1}</span>
+                                <span class="text-xs font-bold text-sky-700">${q.category}</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">${q.question}</p>
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                ${childChoiceHtml}
+                                <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-2.5 py-0.5 rounded-lg">
+                                    ✓ Kunci Jawaban Benar: ${correctLabel}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="shrink-0 self-start sm:self-center">
+                            ${badgeHtml}
+                        </div>
+                    `;
+                    listContainer.appendChild(row);
+                });
+
+                if (shownCount === 0) {
+                    listContainer.innerHTML = `
+                        <div class="text-center py-8 text-slate-400 text-sm font-bold">
+                            Tidak ada soal pada kategori filter ini.
+                        </div>
+                    `;
+                }
+
+                this.renderAllSubjectsRecap();
+            },
+
+            sendEncouragement(message, emoji) {
+                this.sendCommandToChild({
+                    type: 'STICKER',
+                    message: message,
+                    emoji: emoji,
+                    timestamp: Date.now()
+                });
+                const badge = document.getElementById('sticker-sent-badge');
+                badge.classList.remove('hidden');
+                setTimeout(() => badge.classList.add('hidden'), 2500);
+            },
+
+            confirmResetSession() {
+                const btn = document.getElementById('custom-modal-confirm-btn');
+                btn.onclick = () => {
+                    this.closeCustomModal();
+                    this.triggerRemoteReset();
+                };
+                document.getElementById('custom-modal').classList.remove('hidden');
+            },
+
+            closeCustomModal() {
+                document.getElementById('custom-modal').classList.add('hidden');
+            },
+
+            triggerRemoteReset() {
+                const subjId = state.sessionData.subjectId || state.selectedSubject;
+                state.sessionData.activeQuestionIndex = 0;
+                state.sessionData.answers = {};
+                state.sessionData.score = 0;
+                state.sessionData.correctCount = 0;
+                state.sessionData.wrongCount = 0;
+                state.sessionData.helpRequest = null;
+                state.sessionData.updatedAt = Date.now();
+                saveLocalSession(state.roomCode, subjId, state.sessionData);
+                this.renderParentView();
+                this.dismissHelpBanner();
+
+                this.sendCommandToChild({ type: 'RESET_ALL', timestamp: Date.now() });
+                showToast('🔄 Perintah reset Seri 2 dikirim ke layar anak!');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+            document.getElementById('pin-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') app.verifyPin();
+            });
+        });
+    </script>
+</body>
+</html>
